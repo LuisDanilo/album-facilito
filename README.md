@@ -1,5 +1,28 @@
 ## Setup CLAUDE.md
-Se solicitó a Claude crear los archivos CLAUDE.md con el siguiente prompt
+Se solicita a Claude crear los archivos CLAUDE.md con el siguiente prompt
+
 ```txt
 Create CLAUDE.md files for album-facilito. The root claude file should have overview about the product and its parts. It's an application to collect albums of "Cody" (a pet), checking the stickers of the album. This project is composed by frontend application and backend API. Create claude file per part. Backend should be in services/album-facilito/api and frontend in apps/album-facilito/web.
+```
+
+## Setup Context7
+**[Context7](https://context7.com/)** es una plataforma para mantener actualizado a agentes de AI respecto a las herramientas que utilizan, ejemplo: Si un modelo fue entrenado con código de NextJS, pero dicho framework se actualiza el o los agentes que usen ese modelo no se enteran de dichos cambios porque su entrenamiento se hizo con una versión anterior, es en ese sentido que Context7 soluciona esa carencia de los modelos de IA, logrando mantener actualizado a los mismos.
+
+Se realiza el registro en la plataforma, y posteriormente se instala y configura Context7 como un MCP. 
+
+```bash
+npx ctx7 setup
+```
+
+Posteriormente, para que los agentes sepan explicitamente que se debe usar context7, se agrega al archivo root CLAUDE.md la instrucción para que se utilice context7 al instalar o desarrollar software.
+
+```markdown
+When installing or developing software use context7 MCP.
+```
+
+## Setup Monorepo con Turborepo
+Se solicita a Clade que configure un monorepo en esta carpeta/proyecto con el siguiente prompt
+
+```text
+Use this folder to setup a monorepo for album-facilito project using the latest version of turborepo. Make two workspaces for apps and apis. Use pnpm to manage versions. Add to root CLAUDE.md file relevant information about said workspaces.
 ```

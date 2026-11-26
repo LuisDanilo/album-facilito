@@ -1,0 +1,15 @@
+{
+  "name": "@album-facilito/api",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'API build script not configured yet'",
+    "dev": "echo 'API dev script not configured yet'",
+    "lint": "echo 'API lint script not configured yet'",
+    "check-types": "echo 'API type check script not configured yet'",
+    "test": "echo 'API test script not configured yet'",
+    "db:generate": "echo 'Database generation not configured yet'",
+    "db:push": "echo 'Database push not configured yet'",
+    "db:studio": "echo 'Database studio not configured yet'"
+  }
+}

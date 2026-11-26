@@ -6,7 +6,7 @@ Frontend application for **Album Facilito** - user interface for viewing Cody's 
 
 ## Location
 
-`apps/album-facilito/web/`
+`apps/web/`
 
 ## Technology Stack
 
@@ -59,7 +59,7 @@ web/
 
 ## API Integration
 
-Connects to backend at `services/album-facilito/api`
+Connects to backend at `services/api`
 
 ### API Client (Suggested)
 ```typescript

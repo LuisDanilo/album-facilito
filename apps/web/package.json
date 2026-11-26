@@ -1,0 +1,12 @@
+{
+  "name": "@album-facilito/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Web build script not configured yet'",
+    "dev": "echo 'Web dev script not configured yet'",
+    "lint": "echo 'Web lint script not configured yet'",
+    "check-types": "echo 'Web type check script not configured yet'",
+    "test": "echo 'Web test script not configured yet'"
+  }
+}

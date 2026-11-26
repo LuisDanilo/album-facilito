@@ -6,7 +6,7 @@ Backend API service for **Album Facilito** - manages albums, stickers, and user 
 
 ## Location
 
-`services/album-facilito/api/`
+`services/api/`
 
 ## Technology Stack
 
@@ -19,7 +19,7 @@ Backend API service for **Album Facilito** - manages albums, stickers, and user 
 ## Project Structure (Suggested)
 
 ```
-album-facilito-api/
+api/
 ├── src/
 │   ├── routes/         # API route handlers
 │   ├── models/         # Data models/schemas
