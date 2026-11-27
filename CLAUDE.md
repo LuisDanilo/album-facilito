@@ -64,8 +64,9 @@ pnpm run test
 - **CLAUDE.md**: See `apps/web/CLAUDE.md`
 
 ### Backend (`services/api`) - `@album-facilito/api`
-- **Technology**: To be determined (Node.js/Go/Python/etc.)
-- **Purpose**: REST/GraphQL API for album data, sticker management, user authentication
+- **Technology**: **NestJS** (Node.js/TypeScript)
+- **Purpose**: REST API for album data, sticker management, user authentication
+- **CLI**: `@nestjs/cli` v12
 - **CLAUDE.md**: See `services/api/CLAUDE.md`
 
 ## Development
@@ -90,6 +91,132 @@ Code formatting and linting should be configured per workspace with shared conve
 
 ### Environment Variables
 Each workspace has its own `.env.example` and `.env.local` files for environment-specific configuration.
+
+## API Development
+
+### Running the API Locally
+
+```bash
+# Install dependencies for the API
+pnpm install
+
+# Run in development mode with hot reload
+pnpm run dev
+
+# Build the API
+pnpm run build
+
+# Start production server
+pnpm run start
+
+# Type check
+pnpm run check-types
+
+# Run linting
+pnpm run lint
+
+# Run all tests
+pnpm run test
+```
+
+### API Setup Details
+
+The API is built with **NestJS v12** (TypeScript) and uses the following setup:
+
+**Dependencies:**
+- `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` - Core NestJS
+- `@nestjs/config` - Configuration management
+- `@nestjs/jwt`, `@nestjs/passport` - Authentication
+- `@nestjs/mapped-types`, `@nestjs/swagger` - API features
+- `class-validator`, `class-transformer` - Input validation
+- `bcrypt`, `passport-jwt` - Password hashing and JWT auth
+- `reflect-metadata`, `rxjs` - Supporting libraries
+
+**Dev Dependencies:**
+- `@nestjs/cli` v12 - NestJS CLI
+- `@types/node`, `@types/express`, `@types/jsonwebtoken` - Type definitions
+- `@typescript-eslint/eslint-plugin`, `@typescript-eslint/parser` - ESLint/TS integration
+- `@vitest/coverage-v8`, `@vitest/ui` - Vitest testing with coverage
+- `eslint`, `eslint-config-prettier`, `eslint-plugin-import` - Linting
+- `prettier` - Code formatting
+- `typescript` v5.5+ - Type compiler
+
+**Project Structure:**
+```
+services/api/
+├── src/
+│   ├── app.module.ts       # Root module with ConfigModule
+│   ├── app.controller.ts   # Root controller with health check
+│   ├── app.service.ts      # Root service
+│   ├── main.ts             # Entry point with CORS, validation pipe, Swagger
+│   ├── auth/               # Authentication module
+│   ├── albums/             # Albums module
+│   ├── stickers/           # Stickers module
+│   └── users/              # Users module
+├── test/                   # E2E tests
+├── .env.example            # Environment variables template
+├── nest-cli.json           # NestJS CLI configuration
+├── tsconfig.json           # TypeScript configuration
+├── tsconfig.build.json     # Build-specific TypeScript config
+├── .eslintrc.json          # ESLint configuration
+├── eslint.config.cjs       # ESLint flat config
+├── .prettierrc             # Prettier configuration
+├── vitest.config.ts        # Vitest testing configuration
+└── .gitignore              # Git ignore patterns
+```
+
+**Development Commands:**
+```bash
+# Install dependencies
+pnpm install
+
+# Run development server with hot reload
+pnpm run start:dev
+
+# Run debug mode
+pnpm run start:debug
+
+# Build for production
+pnpm run build
+
+# Start production server
+pnpm run start
+
+# Type check
+pnpm run check-types
+
+# Lint and auto-fix
+pnpm run lint
+
+# Check lint (fail on errors)
+pnpm run lint:check
+
+# Format code
+pnpm run format
+
+# Check formatting
+pnpm run format:check
+
+# Run unit tests
+pnpm run test
+
+# Run test in watch mode
+pnpm run test:dev
+
+# Run tests with coverage
+pnpm run test:coverage
+```
+
+### API Documentation
+
+The API includes Swagger/OpenAPI documentation at `/api` when running in development mode. Access it at `http://localhost:3000/api` after starting the development server.
+
+The API endpoints include:
+- Health check: `GET /`
+- Authentication: `POST /api/auth/register`, `POST /api/auth/login`
+- Albums: `GET /api/albums`, `GET /api/albums/:id`, `POST /api/albums`
+- Album stickers: `GET /api/albums/:id/stickers`, `POST /api/albums/:id/stickers`
+- User collection: `GET /api/users/me/collection`, `PATCH /api/users/me/collection/:stickerId`
 
 ## Adding New Workspaces
 

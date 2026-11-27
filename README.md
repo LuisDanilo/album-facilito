@@ -5,6 +5,8 @@ Se solicita a Claude crear los archivos CLAUDE.md con el siguiente prompt
 Create CLAUDE.md files for album-facilito. The root claude file should have overview about the product and its parts. It's an application to collect albums of "Cody" (a pet), checking the stickers of the album. This project is composed by frontend application and backend API. Create claude file per part. Backend should be in services/album-facilito/api and frontend in apps/album-facilito/web.
 ```
 
+A continuación se configura el contexto del proyecto, entre cada setup se recomienda reiniciar claude para que tenga siempre el ultimo contexto.
+
 ## Setup Context7
 **[Context7](https://context7.com/)** es una plataforma para mantener actualizado a agentes de AI respecto a las herramientas que utilizan, ejemplo: Si un modelo fue entrenado con código de NextJS, pero dicho framework se actualiza el o los agentes que usen ese modelo no se enteran de dichos cambios porque su entrenamiento se hizo con una versión anterior, es en ese sentido que Context7 soluciona esa carencia de los modelos de IA, logrando mantener actualizado a los mismos.
 
@@ -20,9 +22,18 @@ Posteriormente, para que los agentes sepan explicitamente que se debe usar conte
 When installing or developing software use context7 MCP.
 ```
 
+Reiniciar claude para que tome los cambios como parte del contexto.
+
 ## Setup Monorepo con Turborepo
 Se solicita a Clade que configure un monorepo en esta carpeta/proyecto con el siguiente prompt
 
 ```text
 Use this folder to setup a monorepo for album-facilito project using the latest version of turborepo. Make two workspaces for apps and apis. Use pnpm to manage versions. Add to root CLAUDE.md file relevant information about said workspaces.
+```
+
+## Setup Backend API NestJS
+Se solicita a Claude que cree una api con NextJS con el siguiente prompt
+
+```text
+Create an API for album-facilito project using nestjs latest version using typescript. Only create the  setup with dependencies needed to run, test and lint. Add to root CLAUDE.md file details about this project and update CLAUDE.md for API including relevant information for development.
 ```

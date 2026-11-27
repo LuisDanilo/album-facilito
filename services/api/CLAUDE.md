@@ -2,7 +2,7 @@
 
 ## Overview
 
-Backend API service for **Album Facilito** - manages albums, stickers, and user collections for Cody's sticker albums.
+Backend API service for **Album Facilito** - REST API for managing albums, stickers, and user collections for Cody's sticker albums.
 
 ## Location
 
@@ -10,127 +10,202 @@ Backend API service for **Album Facilito** - manages albums, stickers, and user 
 
 ## Technology Stack
 
-**To be determined** - Common options:
-- Node.js (Express, Fastify, NestJS)
-- Go (Gin, Echo, Chi)
-- Python (FastAPI, Flask)
-- Bun/Hono
+- **Framework**: NestJS v12 (TypeScript)
+- **Runtime**: Node.js >= 20.11
+- **Server**: Express (default platform)
+- **CLI**: `@nestjs/cli`
 
-## Project Structure (Suggested)
+## Project Structure
 
 ```
 api/
 ├── src/
-│   ├── routes/         # API route handlers
-│   ├── models/         # Data models/schemas
-│   ├── services/       # Business logic
-│   ├── middleware/     # Auth, validation, error handling
-│   ├── utils/          # Helper functions
-│   └── index.ts        # Entry point
-├── tests/              # Test files
-├── package.json        # Or go.mod, pyproject.toml, etc.
-├── tsconfig.json       # If TypeScript
-└── .env.example        # Environment variables template
+│   ├── app.module.ts       # Root module
+│   ├── app.controller.ts   # Root controller
+│   ├── app.service.ts      # Root service
+│   ├── main.ts             # Entry point
+│   ├── auth/               # Authentication module
+│   ├── albums/             # Albums module
+│   ├── stickers/           # Stickers module
+│   └── users/              # Users module
+├── test/                   # E2E tests
+├── .env.example            # Environment variables template
+├── nest-cli.json           # NestJS CLI configuration
+├── tsconfig.json           # TypeScript configuration
+├── tsconfig.build.json     # Build-specific TypeScript config
+├── .eslintrc.json          # ESLint configuration
+├── .prettierrc             # Prettier configuration
+├── vitest.config.ts        # Vitest testing configuration
+└── .gitignore              # Git ignore patterns
 ```
 
-## API Endpoints (Planned)
+## Development Commands
+
+```bash
+# Install dependencies
+pnpm install
+
+# Run development server with hot reload
+pnpm run start:dev
+
+# Run debug mode
+pnpm run start:debug
+
+# Build for production
+pnpm run build
+
+# Start production server
+pnpm run start
+
+# Type check
+pnpm run check-types
+
+# Lint and auto-fix
+pnpm run lint
+
+# Check lint (fail on errors)
+pnpm run lint:check
+
+# Format code
+pnpm run format
+
+# Check formatting
+pnpm run format:check
+
+# Run unit tests
+pnpm run test
+
+# Run test in watch mode
+pnpm run test:dev
+
+# Run tests with coverage
+pnpm run test:coverage
+```
+
+## Testing Strategy
+
+- **Unit Tests**: Located alongside source files as `*.spec.ts`
+- **E2E Tests**: Located in `test/` directory as `*.e2e-spec.ts`
+- **Test Framework**: Vitest
+- **Coverage**: Vitest coverage with `text`, `json`, and `html` reporters
+
+### Test Commands
+
+```bash
+# Run all tests once
+pnpm run test
+
+# Run tests in watch mode
+pnpm run test:dev
+
+# Run tests with coverage report
+pnpm run test:coverage
+```
+
+## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
+| GET | `/` | Health check |
+| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/login` | Login user |
 | GET | `/api/albums` | List all albums |
 | GET | `/api/albums/:id` | Get album details with stickers |
 | POST | `/api/albums` | Create new album |
 | GET | `/api/albums/:id/stickers` | List stickers for an album |
 | POST | `/api/albums/:id/stickers` | Add sticker to album |
-| GET | `/api/users/:id/collection` | Get user's sticker collection |
-| POST | `/api/users/:id/collection` | Update user's sticker status |
-| POST | `/api/auth/register` | Register new user |
-| POST | `/api/auth/login` | Login user |
+| GET | `/api/users/me/collection` | Get user's sticker collection |
+| PATCH | `/api/users/me/collection/:stickerId` | Update stickers status |
 
 ## Data Models (Planned)
 
 ### Album
-- `id`: UUID
+- `id`: string (UUID)
 - `name`: string
 - `description`: string
 - `totalStickers`: number
 - `imageUrl`: string (optional)
-- `createdAt`: timestamp
-- `updatedAt`: timestamp
+- `createdAt`: Date
+- `updatedAt`: Date
 
 ### Sticker
-- `id`: UUID
-- `albumId`: UUID (foreign key)
+- `id`: string (UUID)
+- `albumId`: string (foreign key)
 - `number`: number (sticker number in album)
 - `name`: string
 - `imageUrl`: string (optional)
-- `rarity`: enum (common, rare, legendary)
+- `rarity`: 'common' | 'rare' | 'legendary'
 
 ### UserCollection
-- `id`: UUID
-- `userId`: UUID
-- `stickerId`: UUID
-- `status`: enum (have, need, duplicate)
+- `id`: string (UUID)
+- `userId`: string (foreign key)
+- `stickerId`: string (foreign key)
+- `status`: 'have' | 'need' | 'duplicate'
 - `quantity`: number
-- `updatedAt`: timestamp
+- `updatedAt`: Date
 
 ### User
-- `id`: UUID
+- `id`: string (UUID)
 - `email`: string (unique)
 - `passwordHash`: string
 - `name`: string
-- `createdAt`: timestamp
-
-## Development Commands
-
-*To be filled in once technology is chosen*
-
-```bash
-# Install dependencies
-npm install          # or go mod tidy, pip install -r requirements.txt
-
-# Run development server
-npm run dev          # or go run main.go, uvicorn main:app --reload
-
-# Run tests
-npm test             # or go test ./..., pytest
-
-# Build for production
-npm run build        # or go build, etc.
-
-# Lint
-npm run lint         # or golangci-lint run, ruff check
-```
+- `createdAt`: Date
 
 ## Environment Variables
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `PORT` | Server port (default: 3000) | No |
+| `PORT` | Server port | No (default: 3000) |
+| `NODE_ENV` | Environment (development/production) | No |
 | `DATABASE_URL` | Database connection string | Yes |
 | `JWT_SECRET` | Secret for JWT tokens | Yes |
-| `NODE_ENV` | Environment (development/production) | No |
+| `JWT_EXPIRES_IN` | Token expiration (e.g., "7d") | No (default: "7d") |
+| `BCRYPT_SALT_ROUNDS` | Bcrypt salt rounds | No (default: 10) |
 
 ## Database
 
-**To be determined** - Options:
-- PostgreSQL (with Prisma, Drizzle, TypeORM, sqlc)
-- MongoDB (with Mongoose)
-- SQLite (for development)
-- Redis (for caching/sessions)
+**Planned**: PostgreSQL with Prisma ORM
 
-## Testing Strategy
+- Run migrations with Prisma Migrate
+- Use Prisma Client for type-safe database queries
+- Store database schema in `prisma/schema.prisma`
 
-- Unit tests for services/business logic
-- Integration tests for API endpoints
-- E2E tests for critical user flows
+## API Design
+
+- RESTful API design
+- JSON request/response format
+- Proper HTTP status codes (200, 201, 400, 401, 403, 404, 500)
+- Validation with class-validator decorators
+- Error responses with consistent format
+- JWT-based authentication with Bearer token
+- Swagger/OpenAPI documentation at `/api`
+
+## Project Generation
+
+Use NestJS CLI to generate new modules, controllers, and services:
+
+```bash
+# Generate a module
+pnpm exec nest generate module <name>
+
+# Generate a controller
+pnpm exec nest generate controller <name>
+
+# Generate a service
+pnpm exec nest generate service <name>
+
+# Generate a CRUD resource (recommended for models)
+pnpm exec nest generate resource <name>
+```
 
 ## Conventions
 
-- Use TypeScript (if Node.js) for type safety
+- Use TypeScript for type safety
 - Follow RESTful API design
-- Use proper HTTP status codes
-- Validate all inputs
+- Validate all inputs with class-validator
 - Implement proper error handling with consistent error responses
 - Use environment variables for configuration
-- Write tests for new features
+- Write tests for new features (`.spec.ts` for unit tests, `.e2e-spec.ts` for integration)
+- Use decorators for route metadata
+- Separate modules by domain (auth, albums, stickers, users)
+- Use DTOs for request/response validation

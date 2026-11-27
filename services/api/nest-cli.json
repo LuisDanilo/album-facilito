@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "language": "ts",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "builder": {
+      "type": "tsc"
+    },
+    "deleteOutDir": true,
+    "skipLibCheck": true
+  },
+  "generateOptions": {
+    "spec": {
+      "controller": true,
+      "service": true
+    },
+    "flat": false,
+    "specFileSuffix": ".spec"
+  }
+}
