@@ -59,7 +59,7 @@ pnpm run test
 ## Components
 
 ### Frontend (`apps/web`) - `@album-facilito/web`
-- **Technology**: To be determined (React/Vue/Svelte/Next.js/etc.)
+- **Technology**: **NextJS 16** (React) with TypeScript and MUI (Material-UI)
 - **Purpose**: User interface for viewing albums, checking stickers, tracking progress
 - **CLAUDE.md**: See `apps/web/CLAUDE.md`
 
@@ -226,3 +226,164 @@ To add a new workspace:
 2. Add `package.json` with name following convention `@album-facilito/<name>`
 3. Run `pnpm install` from root to register the workspace
 4. Add workspace-specific scripts and configuration
+
+## Frontend Development (NextJS 16 with MUI)
+
+### Running the Web Application Locally
+
+```bash
+# Install dependencies for the web app
+pnpm install
+
+# Run in development mode with hot reload
+pnpm run dev
+
+# Build the web app
+pnpm run build
+
+# Start production server
+pnpm run start
+
+# Type check
+pnpm run check-types
+
+# Run linting
+pnpm run lint
+
+# Run all tests
+pnpm run test
+```
+
+### Frontend Setup Details
+
+The web application is built with **NextJS 16** (TypeScript) and MUI (Material-UI) v6 and uses the following setup:
+
+**Dependencies:**
+- `next` - NextJS 16 framework
+- `react` and `react-dom` - React 18
+- `@mui/material` - MUI material components v6
+- `@emotion/react` - Emotion styling for MUI
+- `@emotion/styled` - Styled components for MUI
+- `@mui/icons-material` - MUI icon set
+
+**Dev Dependencies:**
+- `@types/node` - Node.js type definitions
+- `@types/react` - React type definitions
+- `@types/react-dom` - React DOM type definitions
+- `@typescript-eslint/eslint-plugin` - ESLint/TS integration
+- `@typescript-eslint/parser` - ESLint/TS parser
+- `eslint` - Linting
+- `eslint-plugin-react` - React specific linting rules
+- `eslint-plugin-react-hooks` - React hooks linting
+- `vitest` - Vitest testing framework
+- `@testing-library/react` - React testing utilities
+- `@testing-library/jest-dom` - Jest DOM matchers
+- `jsdom` - JavaScript DOM testing
+- `prettier` - Code formatting
+- `typescript` - Type compiler
+
+**Project Structure:**
+```
+apps/web/
+├── src/
+│   ├── app/                    # NextJS App Router or pages/
+│   ├── components/             # Reusable UI components
+│   ├── pages/                  # Page components/routes
+│   ├── hooks/                  # Custom React hooks
+│   ├── services/               # API client, data fetching
+│   ├── stores/                 # State management (Zustand)
+│   ├── types/                  # TypeScript types
+│   ├── utils/                  # Helper functions
+│   ├── styles/                 # Global styles, MUI theme
+│   ├── lib/                    # Utilities and constants
+│   └── main.tsx                # Entry point
+├── public/                     # Static assets
+├── tests/                      # Test files
+├── package.json
+├── tsconfig.json               # TypeScript configuration
+├── next.config.js              # NextJS configuration
+├── eslint.config.cjs           # ESLint flat config
+├── vitest.config.ts            # Vitest testing configuration
+├── .env.example                # Environment variables template
+└── .prettierrc                 # Prettier configuration
+```
+
+**Development Commands:**
+```bash
+# Install dependencies
+pnpm install
+
+# Run development server with hot reload
+pnpm run dev
+
+# Run debug mode
+pnpm run start:debug
+
+# Build for production
+pnpm run build
+
+# Start production server
+pnpm run start
+
+# Type check
+pnpm run check-types
+
+# Lint and auto-fix
+pnpm run lint
+
+# Check lint (fail on errors)
+pnpm run lint:check
+
+# Format code
+pnpm run format
+
+# Check formatting
+pnpm run format:check
+
+# Run unit tests
+pnpm run test
+
+# Run test in watch mode
+pnpm run test:dev
+
+# Run tests with coverage
+pnpm run test:coverage
+```
+
+### API Integration
+
+The web application connects to the backend API at `/api` endpoint. The API base URL is configured via `VITE_API_URL` environment variable (default: `http://localhost:3000/api`).
+
+### Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `VITE_API_URL` | Backend API base URL | Yes |
+| `VITE_APP_NAME` | Application name | No |
+
+### MUI Theme Customization
+
+The application uses a custom MUI theme configured in `src/styles/theme.ts`. The theme includes:
+- Primary and secondary color palettes
+- Custom component styling (Card, Button, TextField)
+- Responsive design breakpoints
+- Accessibility-focused design
+
+### Testing Strategy
+
+- Unit tests for components (React Testing Library, Vitest)
+- Integration tests for API calls
+- Visual regression tests optional
+
+### Conventions
+
+- Use TypeScript for type safety
+- Follow component-driven development
+- Use functional components with hooks
+- Implement proper error boundaries
+- Use environment variables for configuration
+- Write tests for new features
+- Follow accessibility best practices (WCAG)
+- Optimize images and assets
+- Use semantic HTML
+- MUI components follow Material Design 3 guidelines

@@ -32,8 +32,15 @@ Use this folder to setup a monorepo for album-facilito project using the latest 
 ```
 
 ## Setup Backend API NestJS
-Se solicita a Claude que cree una api con NextJS con el siguiente prompt
+Se solicita a Claude que cree una api con NestJS con el siguiente prompt
 
 ```text
 Create an API for album-facilito project using nestjs latest version using typescript. Only create the  setup with dependencies needed to run, test and lint. Add to root CLAUDE.md file details about this project and update CLAUDE.md for API including relevant information for development.
+```
+
+## Setup Frontend NextJS
+Se solicita a Claude que cree un app web con NextJS con el siguiente prompt
+
+```text
+Create a frontend NextJS 16 application using Typescript and MUI. Just do the setup with dependencies needed to run, test and lint. Add to root CLAUDE.md file details about this project and update CLAUDE.md for WebApo including relevant information for development.
 ```

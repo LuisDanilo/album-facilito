@@ -1,12 +1,41 @@
 {
   "name": "@album-facilito/web",
-  "version": "0.0.0",
   "private": true,
+  "version": "0.1.0",
   "scripts": {
-    "build": "echo 'Web build script not configured yet'",
-    "dev": "echo 'Web dev script not configured yet'",
-    "lint": "echo 'Web lint script not configured yet'",
-    "check-types": "echo 'Web type check script not configured yet'",
-    "test": "echo 'Web test script not configured yet'"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run",
+    "test:dev": "vitest run --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.0.0",
+    "@emotion/styled": "^11.0.0",
+    "@mui/icons-material": "^6.0.0",
+    "@mui/material": "^6.0.0",
+    "next": "16.0.0",
+    "react": "18.3.0",
+    "react-dom": "18.3.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.0.0",
+    "@testing-library/react": "^14.0.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "jest": "^29.0.0",
+    "jsdom": "^24.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "7.0.2",
+    "vitest": "^0.34.0"
   }
 }
