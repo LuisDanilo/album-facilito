@@ -44,3 +44,42 @@ Se solicita a Claude que cree un app web con NextJS con el siguiente prompt
 ```text
 Create a frontend NextJS 16 application using Typescript and MUI. Just do the setup with dependencies needed to run, test and lint. Add to root CLAUDE.md file details about this project and update CLAUDE.md for WebApo including relevant information for development.
 ```
+
+## Agregar skills
+Se agregan las siguientes skills para frontend
+
+```bash
+# NextJS best practices
+npx skills add https://github.com/vercel-labs/openreview --skill next-best-practices
+# React best practices
+npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices
+```
+
+
+Se agregan las siguientes skills para backend
+
+```bash
+# NexsJS skill
+npx skills add https://github.com/kadajett/agent-nestjs-skills --skill nestjs-best-practices
+```
+
+Se crea una skill personalizado para testing usando un plugin de Claude llamado "skill-creator"
+
+Se agrega "skill-creator" a Claude
+
+```bash
+/plugin marketplace add anthropics/skills
+```
+
+Se le solicita a Claude que agregue las librerias para tests en frontend y backend, y que cree un skill
+```text
+Add tests libraries for frontend and backend projects to do BDD testing using Gherkin.
+
+Create a skill called bdd-gherkin, this skill should indicate how create testing for NextJS applications and  NestJS APIs.
+```
+
+Agregamos Playright como MCP para test E2E y para revisar le funcionamiento de caracteristicas desarrolladas directamente en el navegador.
+
+```bash
+claude  mcp add playwright npx @playwright/mcp@latest --scope project
+```

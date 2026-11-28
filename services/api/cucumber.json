@@ -1,0 +1,6 @@
+{
+  "require": "./test/step-definitions/**/*.ts",
+  "format": ["pretty"],
+  "tags": "@api",
+  "defaultTimeout": 60000
+}
