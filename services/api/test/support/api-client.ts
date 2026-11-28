@@ -1,38 +1,50 @@
-import axios, { AxiosResponse } from 'axios';
+import axios, { AxiosResponse, AxiosRequestConfig } from 'axios';
+
+interface LoginResponse {
+  accessToken: string;
+}
 
 export class APIClient {
   private token: string | null = null;
   private baseURL = process.env.API_BASE_URL || 'http://localhost:3000';
 
   async login(email: string, password: string) {
-    const response: AxiosResponse = await axios.post(`${this.baseURL}/api/auth/login`, { email, password });
+    const response: AxiosResponse<LoginResponse> = await axios.post(
+      `${this.baseURL}/api/auth/login`,
+      {
+        email,
+        password,
+      }
+    );
     this.token = response.data.accessToken;
   }
 
-  async post(endpoint: string, data: any) {
-    await axios.post(`${this.baseURL}${endpoint}`, data, {
-      headers: { Authorization: `Bearer ${this.token}` }
-    });
+  async post(endpoint: string, data: Record<string, unknown>) {
+    const config: AxiosRequestConfig = {
+      headers: { Authorization: `Bearer ${this.token}` },
+    };
+    await axios.post(`${this.baseURL}${endpoint}`, data, config);
   }
 
   async get(endpoint: string) {
-    await axios.get(`${this.baseURL}${endpoint}`, {
-      headers: { Authorization: `Bearer ${this.token}` }
-    });
+    const config: AxiosRequestConfig = {
+      headers: { Authorization: `Bearer ${this.token}` },
+    };
+    await axios.get(`${this.baseURL}${endpoint}`, config);
   }
 
   async getStatus(): Promise<number> {
     const response: AxiosResponse = await axios.get(`${this.baseURL}/`, {
-      headers: { Authorization: `Bearer ${this.token}` }
+      headers: { Authorization: `Bearer ${this.token}` },
     });
     return response.status;
   }
 
-  async getBody(): Promise<any> {
+  async getBody(): Promise<Record<string, unknown>> {
     const response: AxiosResponse = await axios.get(`${this.baseURL}/`, {
-      headers: { Authorization: `Bearer ${this.token}` }
+      headers: { Authorization: `Bearer ${this.token}` },
     });
-    return response.data;
+    return response.data as Record<string, unknown>;
   }
 
   async getToken(): Promise<string | null> {

@@ -25,7 +25,7 @@ album-facilito/
 
 - **Build System**: Turborepo (latest)
 - **Package Manager**: pnpm (v9.15.0)
-- **Workspaces**: 
+- **Workspaces**:
   - `apps/*` - Frontend applications
   - `services/*` - Backend services
 
@@ -59,11 +59,13 @@ pnpm run test
 ## Components
 
 ### Frontend (`apps/web`) - `@album-facilito/web`
+
 - **Technology**: **NextJS 16** (React) with TypeScript and MUI (Material-UI)
 - **Purpose**: User interface for viewing albums, checking stickers, tracking progress
 - **CLAUDE.md**: See `apps/web/CLAUDE.md`
 
 ### Backend (`services/api`) - `@album-facilito/api`
+
 - **Technology**: **NestJS** (Node.js/TypeScript)
 - **Purpose**: REST API for album data, sticker management, user authentication
 - **CLI**: `@nestjs/cli` v12
@@ -84,12 +86,15 @@ When installing or developing software use context7 MCP.
 ## Shared Configuration
 
 ### TypeScript
+
 Each workspace should have its own `tsconfig.json` that extends the root configuration if needed.
 
 ### ESLint/Prettier
+
 Code formatting and linting should be configured per workspace with shared conventions.
 
 ### Environment Variables
+
 Each workspace has its own `.env.example` and `.env.local` files for environment-specific configuration.
 
 ## API Development
@@ -124,6 +129,7 @@ pnpm run test
 The API is built with **NestJS v12** (TypeScript) and uses the following setup:
 
 **Dependencies:**
+
 - `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` - Core NestJS
 - `@nestjs/config` - Configuration management
 - `@nestjs/jwt`, `@nestjs/passport` - Authentication
@@ -133,6 +139,7 @@ The API is built with **NestJS v12** (TypeScript) and uses the following setup:
 - `reflect-metadata`, `rxjs` - Supporting libraries
 
 **Dev Dependencies:**
+
 - `@nestjs/cli` v12 - NestJS CLI
 - `@types/node`, `@types/express`, `@types/jsonwebtoken` - Type definitions
 - `@typescript-eslint/eslint-plugin`, `@typescript-eslint/parser` - ESLint/TS integration
@@ -142,6 +149,7 @@ The API is built with **NestJS v12** (TypeScript) and uses the following setup:
 - `typescript` v5.5+ - Type compiler
 
 **Project Structure:**
+
 ```
 services/api/
 ├── src/
@@ -166,6 +174,7 @@ services/api/
 ```
 
 **Development Commands:**
+
 ```bash
 # Install dependencies
 pnpm install
@@ -212,6 +221,7 @@ pnpm run test:coverage
 The API includes Swagger/OpenAPI documentation at `/api` when running in development mode. Access it at `http://localhost:3000/api` after starting the development server.
 
 The API endpoints include:
+
 - Health check: `GET /`
 - Authentication: `POST /api/auth/register`, `POST /api/auth/login`
 - Albums: `GET /api/albums`, `GET /api/albums/:id`, `POST /api/albums`
@@ -259,6 +269,7 @@ pnpm run test
 The web application is built with **NextJS 16** (TypeScript) and MUI (Material-UI) v6 and uses the following setup:
 
 **Dependencies:**
+
 - `next` - NextJS 16 framework
 - `react` and `react-dom` - React 18
 - `@mui/material` - MUI material components v6
@@ -267,6 +278,7 @@ The web application is built with **NextJS 16** (TypeScript) and MUI (Material-U
 - `@mui/icons-material` - MUI icon set
 
 **Dev Dependencies:**
+
 - `@types/node` - Node.js type definitions
 - `@types/react` - React type definitions
 - `@types/react-dom` - React DOM type definitions
@@ -283,6 +295,7 @@ The web application is built with **NextJS 16** (TypeScript) and MUI (Material-U
 - `typescript` - Type compiler
 
 **Project Structure:**
+
 ```
 apps/web/
 ├── src/
@@ -309,6 +322,7 @@ apps/web/
 ```
 
 **Development Commands:**
+
 ```bash
 # Install dependencies
 pnpm install
@@ -356,14 +370,15 @@ The web application connects to the backend API at `/api` endpoint. The API base
 
 ### Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `VITE_API_URL` | Backend API base URL | Yes |
-| `VITE_APP_NAME` | Application name | No |
+| Variable        | Description          | Required |
+| --------------- | -------------------- | -------- |
+| `VITE_API_URL`  | Backend API base URL | Yes      |
+| `VITE_APP_NAME` | Application name     | No       |
 
 ### MUI Theme Customization
 
 The application uses a custom MUI theme configured in `src/styles/theme.ts`. The theme includes:
+
 - Primary and secondary color palettes
 - Custom component styling (Card, Button, TextField)
 - Responsive design breakpoints

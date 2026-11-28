@@ -11,10 +11,17 @@ Given('I have authenticated as a user', async () => {
   await apiClient.login('test@example.com', 'password123');
 });
 
-When('I send a POST request to "{string}" with:', async function (endpoint: string, dataTable: any) {
-  const data = dataTable.hashes()[0];
-  await apiClient.post(endpoint, data);
-});
+interface DataTableHash {
+  hashes: () => Record<string, string>[];
+}
+
+When(
+  'I send a POST request to "{string}" with:',
+  async function (endpoint: string, dataTable: DataTableHash) {
+    const data = dataTable.hashes()[0];
+    await apiClient.post(endpoint, data);
+  }
+);
 
 When('I send a GET request to "{string}"', async function (endpoint: string) {
   await apiClient.get(endpoint);
@@ -45,5 +52,12 @@ And('the response should contain album details with name {string}', async functi
   const body = await apiClient.getBody();
   if (body.name !== name) {
     throw new Error(`Expected album name "${name}", got "${body.name}"`);
+  }
+});
+
+And('the album should have stickers', async () => {
+  const body = await apiClient.getBody();
+  if (!body.stickers || !Array.isArray(body.stickers) || body.stickers.length === 0) {
+    throw new Error('Album has no stickers');
   }
 });

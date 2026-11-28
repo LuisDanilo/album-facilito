@@ -1,0 +1,77 @@
+"use client";
+
+import Image from "next/image";
+import { Container, Box, Typography, Button } from "@mui/material";
+import { Album, Sticker } from "@/types/album";
+import StickerGrid from "@/components/StickerGrid";
+
+interface AlbumDetailClientProps {
+  album: Album;
+  stickers: Sticker[];
+}
+
+export default function AlbumDetailClient({
+  album,
+  stickers,
+}: AlbumDetailClientProps) {
+  if (!album) {
+    return (
+      <Box sx={{ py: 4, textAlign: "center" }}>
+        <Typography variant="body1" color="text.error">
+          Álbum no encontrado
+        </Typography>
+      </Box>
+    );
+  }
+
+  return (
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Box sx={{ mb: 4 }}>
+        <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+          <Box sx={{ mr: 2 }}>
+            <Image
+              src={album.imageUrl || "/images/album-default.jpg"}
+              alt={album.name}
+              width={100}
+              height={100}
+              style={{ objectFit: "cover" }}
+            />
+          </Box>
+          <Box>
+            <Typography variant="h2" component="h1">
+              {album.name}
+            </Typography>
+            {album.description && (
+              <Typography variant="body1" color="text.secondary" paragraph>
+                {album.description}
+              </Typography>
+            )}
+          </Box>
+        </Box>
+        <Button
+          variant="contained"
+          color="primary"
+          component="a"
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          sx={{ marginTop: 1 }}
+        >
+          ← Volver a álbumes
+        </Button>
+      </Box>
+
+      <Box sx={{ mt: 4 }}>
+        <Typography variant="h6" component="h3">
+          Colección de stickers ({stickers.length})
+        </Typography>
+        {stickers.length === 0 && (
+          <Typography variant="body1" color="text.secondary">
+            No hay stickers disponibles para este álbum
+          </Typography>
+        )}
+        <StickerGrid stickers={stickers} />
+      </Box>
+    </Container>
+  );
+}
