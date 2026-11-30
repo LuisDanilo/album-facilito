@@ -6,24 +6,26 @@
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "check-types": "turbo run check-types",
-    "format": "prettier --write \"**/*.{ts,tsx,md,json,yaml,yml}\"",
+    "format": "prettier --write '**/*.{ts,tsx,md,json,yaml,yml}'",
     "test": "turbo run test",
-    # Web (Frontend) commands
     "web:dev": "pnpm -C apps/web dev",
     "web:build": "pnpm -C apps/web build",
     "web:start": "pnpm -C apps/web start",
     "web:lint": "pnpm -C apps/web lint",
     "web:test": "pnpm -C apps/web test",
-    "web:typecheck": "pnpm -C apps/web typecheck"
+    "web:typecheck": "pnpm -C apps/web typecheck",
+    "api:dev": "pnpm -C services/api dev",
+    "api:build": "pnpm -C services/api build",
+    "api:start": "pnpm -C services/api start",
+    "api:lint": "pnpm -C services/api lint",
+    "api:test": "pnpm -C services/api test",
+    "api:typecheck": "pnpm -C services/api check-types"
   },
   "devDependencies": {
-    "turbo": "latest",
-    "prettier": "latest",
-    "typescript": "latest"
+    "turbo": "^2.11.13",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@9.15.0",
-  "workspaces": [
-    "apps/*",
-    "services/*"
-  ]
+  "workspaces": ["apps/*", "services/*"]
 }

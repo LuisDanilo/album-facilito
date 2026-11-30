@@ -209,7 +209,7 @@ pnpm run test:coverage
 
 ### API Documentation
 
-The API includes Swagger/OpenAPI documentation at `/api` when running in development mode. Access it at `http://localhost:3000/api` after starting the development server.
+The API includes Swagger/OpenAPI documentation at `/api` when running in development mode. Access it at `http://localhost:5000/api` after starting the development server.
 
 The API endpoints include:
 - Health check: `GET /`
@@ -352,7 +352,7 @@ pnpm run test:coverage
 
 ### API Integration
 
-The web application connects to the backend API at `/api` endpoint. The API base URL is configured via `VITE_API_URL` environment variable (default: `http://localhost:3000/api`).
+The web application connects to the backend API at `/api` endpoint. The API base URL is configured via `NEXT_PUBLIC_API_URL` environment variable (default: `http://localhost:5000/api`).
 
 ### Environment Variables
 

@@ -103,7 +103,7 @@ Connects to backend at `services/api`
 ### API Client (Suggested)
 ```typescript
 // src/services/api.ts
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
 
 export async function fetchAlbums() { ... }
 export async function fetchAlbum(id: string) { ... }
@@ -205,8 +205,8 @@ pnpm run format
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `VITE_API_URL` | Backend API base URL | Yes |
-| `VITE_APP_NAME` | Application name | No |
+| `NEXT_PUBLIC_API_URL` | Backend API base URL | Yes |
+| `NEXT_PUBLIC_APP_NAME` | Application name | No |
 
 ## TypeScript Types (Planned)
 

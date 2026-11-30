@@ -155,7 +155,7 @@ pnpm run test:coverage
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `PORT` | Server port | No (default: 3000) |
+| `PORT` | Server port | No (default: 5000) |
 | `NODE_ENV` | Environment (development/production) | No |
 | `DATABASE_URL` | Database connection string | Yes |
 | `JWT_SECRET` | Secret for JWT tokens | Yes |

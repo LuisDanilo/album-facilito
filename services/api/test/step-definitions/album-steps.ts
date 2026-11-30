@@ -1,4 +1,4 @@
-import { Given, When, Then } from 'cucumber';
+import { And, Before, Given, Then, When, type DataTable } from '@cucumber/cucumber';
 import { APIClient } from '../support/api-client';
 
 let apiClient: APIClient;
@@ -11,10 +11,13 @@ Given('I have authenticated as a user', async () => {
   await apiClient.login('test@example.com', 'password123');
 });
 
-When('I send a POST request to "{string}" with:', async function (endpoint: string, dataTable: any) {
-  const data = dataTable.hashes()[0];
-  await apiClient.post(endpoint, data);
-});
+When(
+  'I send a POST request to "{string}" with:',
+  async function (endpoint: string, dataTable: DataTable) {
+    const data = dataTable.hashes()[0];
+    await apiClient.post(endpoint, data);
+  }
+);
 
 When('I send a GET request to "{string}"', async function (endpoint: string) {
   await apiClient.get(endpoint);

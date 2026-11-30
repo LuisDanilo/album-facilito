@@ -1,0 +1,42 @@
+generator client {
+  provider "sqlite"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Album {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  totalStickers Int
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  stickers    Sticker[]
+}
+
+model Sticker {
+  id          String   @id @default(uuid())
+  albumId     String
+  number      Int
+  name        String
+  imageUrl    String?
+  rarity      String   // 'common' | 'rare' | 'legendary'
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  album       Album    @relation(fields: [albumId], references: [id])
+}
+
+model UserCollection {
+  id          String   @id @default(uuid())
+  userId      String
+  stickerId   String
+  status      String   // 'have' | 'need' | 'duplicate'
+  quantity    Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  sticker     Sticker  @relation(fields: [stickerId], references: [id])
+}
