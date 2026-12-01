@@ -83,3 +83,20 @@ Agregamos Playright como MCP para test E2E y para revisar le funcionamiento de c
 ```bash
 claude  mcp add playwright npx @playwright/mcp@latest --scope project
 ```
+
+## Primer feature
+Se le solicita a Claude crear las aplicaciones backend y frontend con el siguiente prompt
+
+```text
+Create a feature to allow a set of albums in the home page and when i click on some album show the cody stickers.
+In frontend application use skills next-best-practices and vercel-react-best-practices.
+In backend application project use skills agent-nestjs-skills.
+Create tests for both using skill bdd-gherkin.
+```
+
+# Segundo feature con plan mode
+Se activa el modo plan en Claude y se le solicita agregar una caracteristica con el siguiente prompt
+```text
+Create a simple signup/login using email and password. For sign up ask extra field "name". After login redirect to dashboard /username. Use JWT to handle authentication.
+```
+

@@ -44,4 +44,7 @@ async function bootstrap() {
   console.log(`📚 API Documentation: http://localhost:${port}/api`);
 }
 
-bootstrap();
+bootstrap().catch((error: unknown) => {
+  console.error('Failed to start the application', error);
+  process.exit(1);
+});

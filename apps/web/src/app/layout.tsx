@@ -1,23 +1,20 @@
-import type { Metadata } from 'next';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+import './globals.css';
+import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { CssBaseline } from '@mui/material';
+import { ReactNode } from 'react';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Album Facilito',
-  description: 'Manage your Cody sticker albums',
+  description: "Cody's sticker album collection manager",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="en">
       <body>
-        <AppRouterCacheProvider options={{ key: 'mui' }}>
-          <ThemeProvider>
-            <CssBaseline />
-            {children}
-          </ThemeProvider>
-        </AppRouterCacheProvider>
+        <ThemeProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

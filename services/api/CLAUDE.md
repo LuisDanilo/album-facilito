@@ -14,6 +14,9 @@ Backend API service for **Album Facilito** - REST API for managing albums, stick
 - **Runtime**: Node.js >= 20.11
 - **Server**: Express (default platform)
 - **CLI**: `@nestjs/cli`
+- **Skills**:
+  - **nestjs-best-practices**: Use this skill when writing, reviewing, or refactoring NestJS code to ensure proper patterns for modules, dependency injection, security, and performance.
+  - **context7-mcp**: Use this skill when asking about libraries, frameworks, API references, or needing code examples.
 
 ## Project Structure
 
@@ -26,8 +29,9 @@ api/
 │   ├── main.ts             # Entry point
 │   ├── auth/               # Authentication module
 │   ├── albums/             # Albums module
-│   ├── stickers/           # Stickers module
-│   └── users/              # Users module
+│   └── prisma/             # Prisma service and module
+├── prisma/
+│   └── schema.prisma       # Database schema
 ├── test/                   # E2E tests
 ├── .env.example            # Environment variables template
 ├── nest-cli.json           # NestJS CLI configuration
@@ -80,6 +84,12 @@ pnpm run test:dev
 
 # Run tests with coverage
 pnpm run test:coverage
+
+# Generate Prisma Client
+pnpm run prisma:generate
+
+# Push the Prisma schema to the local SQLite database
+pnpm run prisma:push
 ```
 
 ## Testing Strategy
@@ -101,6 +111,11 @@ pnpm run test:dev
 # Run tests with coverage report
 pnpm run test:coverage
 ```
+
+## Skills Usage
+
+- **nestjs-best-practices**: Use this skill when writing, reviewing, or refactoring NestJS code to ensure proper patterns for modules, dependency injection, security, and performance.
+- **context7-mcp**: Use this skill when asking about library documentation, API references, or needing code examples for any framework/library.
 
 ## API Endpoints
 
@@ -164,11 +179,13 @@ pnpm run test:coverage
 
 ## Database
 
-**Planned**: PostgreSQL with Prisma ORM
+**Local development**: SQLite with Prisma ORM (`prisma/dev.db`, created with `pnpm run prisma:push`).
+**Production (planned)**: PostgreSQL with Prisma ORM.
 
-- Run migrations with Prisma Migrate
 - Use Prisma Client for type-safe database queries
 - Store database schema in `prisma/schema.prisma`
+- Generate the client with `pnpm run prisma:generate` (also runs on install)
+- Use Prisma Migrate for production schema changes
 
 ## API Design
 

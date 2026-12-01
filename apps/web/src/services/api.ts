@@ -1,61 +1,56 @@
+import axios, { AxiosInstance } from 'axios';
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
-export type Album = {
+export const api: AxiosInstance = axios.create({
+  baseURL: API_BASE,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+export const setAuthToken = (token: string | null) => {
+  if (token) {
+    api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  } else {
+    delete api.defaults.headers.common['Authorization'];
+  }
+};
+
+export interface Album {
   id: string;
   name: string;
-  description?: string;
+  description: string;
   totalStickers: number;
   imageUrl?: string;
   createdAt: string;
   updatedAt: string;
-};
+}
 
-export type Sticker = {
+export interface Sticker {
   id: string;
   albumId: string;
   number: number;
   name: string;
   imageUrl?: string;
   rarity: 'common' | 'rare' | 'legendary';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const fetchAlbums = async (): Promise<Album[]> => {
+  const { data } = await api.get('/albums');
+  return data;
 };
 
-export type StickerStatus = 'have' | 'need' | 'duplicate';
+export const fetchAlbum = async (id: string): Promise<Album> => {
+  const { data } = await api.get(`/albums/${id}`);
+  return data;
+};
 
-async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(url, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-    ...options,
-  });
+export const fetchStickers = async (albumId: string): Promise<Sticker[]> => {
+  const { data } = await api.get(`/albums/${albumId}/stickers`);
+  return data;
+};
 
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Unknown error' }));
-    throw new Error(error.message || `HTTP ${response.status}`);
-  }
-
-  return response.json();
-}
-
-export async function fetchAlbums(): Promise<Album[]> {
-  return fetchJson<Album[]>(`${API_BASE}/albums`);
-}
-
-export async function fetchAlbum(id: string): Promise<Album> {
-  return fetchJson<Album>(`${API_BASE}/albums/${id}`);
-}
-
-export async function fetchStickers(albumId: string): Promise<Sticker[]> {
-  return fetchJson<Sticker[]>(`${API_BASE}/albums/${albumId}/stickers`);
-}
-
-export async function updateStickerStatus(
-  stickerId: string,
-  status: StickerStatus
-): Promise<{ status: StickerStatus }> {
-  return fetchJson(`${API_BASE}/users/me/collection/${stickerId}`, {
-    method: 'PATCH',
-    body: JSON.stringify({ status }),
-  });
-}
+export default api;

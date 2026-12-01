@@ -1,5 +1,5 @@
 generator client {
-  provider "sqlite"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -8,35 +8,51 @@ datasource db {
 }
 
 model Album {
-  id          String   @id @default(uuid())
-  name        String
-  description String?
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
   totalStickers Int
-  imageUrl    String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  stickers    Sticker[]
+  imageUrl      String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  stickers      Sticker[]
 }
 
 model Sticker {
-  id          String   @id @default(uuid())
+  id          String           @id @default(uuid())
   albumId     String
   number      Int
   name        String
   imageUrl    String?
-  rarity      String   // 'common' | 'rare' | 'legendary'
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  album       Album    @relation(fields: [albumId], references: [id])
+  rarity      String // 'common' | 'rare' | 'legendary'
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  album       Album            @relation(fields: [albumId], references: [id])
+  collections UserCollection[]
+
+  @@unique([albumId, number])
 }
 
 model UserCollection {
-  id          String   @id @default(uuid())
-  userId      String
-  stickerId   String
-  status      String   // 'have' | 'need' | 'duplicate'
-  quantity    Int      @default(1)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  sticker     Sticker  @relation(fields: [stickerId], references: [id])
+  id        String   @id @default(uuid())
+  userId    String
+  stickerId String
+  status    String // 'have' | 'need' | 'duplicate'
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sticker   Sticker  @relation(fields: [stickerId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, stickerId])
+}
+
+model User {
+  id           String           @id @default(uuid())
+  name         String
+  email        String           @unique
+  passwordHash String
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  collections  UserCollection[]
 }

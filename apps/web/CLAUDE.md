@@ -16,6 +16,9 @@ Frontend application for **Album Facilito** - user interface for viewing Cody's 
 - **Testing**: Vitest with jsdom
 - **Linting**: ESLint with React plugins
 - **Formatting**: Prettier
+- **Skills**:
+  - **next-best-practices**: Use this skill when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.
+  - **context7-mcp**: Use this skill when asking about libraries, frameworks, API references, or needing code examples.
 
 ## Project Structure
 
@@ -249,6 +252,11 @@ interface UserSticker {
 - Integration tests for API calls
 - E2E tests for critical flows (Playwright)
 - Visual regression tests (optional)
+
+## Skills Usage
+
+- **next-best-practices**: Use this skill when writing, reviewing, or refactoring React/Next.js code for performance patterns, RSC boundaries, data fetching, error handling, route handlers, metadata, image/font optimization, and bundling.
+- **context7-mcp**: Use this skill when asking about library documentation, API references, or needing code examples for any framework/library.
 
 ## Conventions
 

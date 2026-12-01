@@ -3,6 +3,8 @@ import { Grid, Typography, Container, CircularProgress, Box } from '@mui/materia
 import { AlbumCard } from '@/components/AlbumCard';
 import { fetchAlbums, Album } from '@/services/api';
 
+export const dynamic = 'force-dynamic';
+
 async function getAlbums(): Promise<Album[]> {
   try {
     return await fetchAlbums();

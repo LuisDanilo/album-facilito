@@ -23,4 +23,9 @@ yarn-error.log*
 # Environment variables (keep templates)
 .env
 .env.local
+.env.development
 !.env.example
+
+# SQLite database files
+prisma/*.db
+prisma/*.db-journal

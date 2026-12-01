@@ -86,11 +86,18 @@ When installing or developing software use context7 MCP.
 ### TypeScript
 Each workspace should have its own `tsconfig.json` that extends the root configuration if needed.
 
+### Skills
+- **context7-mcp**: Use this skill when asking about libraries, frameworks, API references, or needing code examples. Includes setup questions, code generation involving libraries, or mentions of specific frameworks like React, Vue, Next.js, Prisma, Supabase, etc.
+
 ### ESLint/Prettier
 Code formatting and linting should be configured per workspace with shared conventions.
 
 ### Environment Variables
 Each workspace has its own `.env.example` and `.env.local` files for environment-specific configuration.
+
+### Skills in Component Projects
+- **apps/web/**: See `apps/web/CLAUDE.md` for Next.js and MUI-specific skills
+- **services/api/**: See `services/api/CLAUDE.md` for NestJS-specific skills
 
 ## API Development
 
