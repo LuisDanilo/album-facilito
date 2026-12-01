@@ -22,7 +22,7 @@ export default function SignupPage() {
 
     try {
       await signup(email, password, name);
-      router.push('/dashboard');
+      router.push('/onboarding');
     } catch {
       setError('Could not create the account. Try a different email.');
     } finally {

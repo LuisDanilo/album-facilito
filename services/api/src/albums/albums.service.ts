@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateAlbumDto } from './albums.dto';
+import { CreateStickerDto } from './albums.dto';
 
 export interface Sticker {
   id: string;
@@ -142,5 +143,88 @@ export class AlbumsService {
       collection.status = status;
     }
     return collection;
+  }
+
+  addStickerToAlbum(albumId: string, createStickerDto: CreateStickerDto) {
+    this.seedData();
+
+    // Find the album
+    const album = this.albums.find(a => a.id === albumId);
+    if (!album) {
+      throw new NotFoundException(`Album with ID ${albumId} not found`);
+    }
+
+    // Check if sticker number already exists in this album
+    if (album.stickers.some(s => s.number === createStickerDto.number)) {
+      throw new Error(`Sticker number ${createStickerDto.number} already exists in this album`);
+    }
+
+    // Create new sticker
+    const newSticker: Sticker = {
+      id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      albumId,
+      number: createStickerDto.number,
+      name: createStickerDto.name,
+      imageUrl: createStickerDto.imageUrl,
+      rarity: createStickerDto.rarity ?? 'common',
+    };
+
+    this.stickers.push(newSticker);
+    album.stickers.push(newSticker);
+
+    return newSticker;
+  }
+
+  async addStickerToUserCollection(
+    userId: string,
+    stickerNumber: number,
+    stickerName: string,
+    rarity: 'common' | 'rare' | 'legendary'
+  ) {
+    this.seedData();
+
+    // Check if sticker already exists in user's collection
+    const existingCollection = this.userCollections.find(
+      c => c.userId === userId && c.stickerId.startsWith(stickerNumber.toString())
+    );
+
+    // Find or create the sticker
+    let sticker = this.stickers.find(s => s.number === stickerNumber);
+    if (!sticker) {
+      // Generate a new sticker ID
+      const newStickerId = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      sticker = {
+        id: newStickerId,
+        albumId: '1',
+        number: stickerNumber,
+        name: stickerName,
+        rarity,
+      };
+      this.stickers.push(sticker);
+      // Add to album's sticker list if album exists
+      const album = this.albums.find(a => a.id === '1');
+      if (album && !album.stickers.some(s => s.number === stickerNumber)) {
+        album.stickers.push(sticker);
+      }
+    }
+
+    // Add or update user collection entry
+    let collection = existingCollection as UserCollection | undefined;
+    if (!collection) {
+      collection = {
+        id: `${Date.now()}`,
+        userId,
+        stickerId: sticker.id,
+        status: 'have',
+        quantity: 1,
+      } as UserCollection;
+      this.userCollections.push(collection);
+    } else {
+      // Update existing collection
+      collection.status = 'have';
+      collection.quantity = (collection.quantity || 1) + 1;
+    }
+
+    return { sticker, collection };
   }
 }

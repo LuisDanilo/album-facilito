@@ -53,4 +53,19 @@ export const fetchStickers = async (albumId: string): Promise<Sticker[]> => {
   return data;
 };
 
+export const addStickerToUserCollection = async (
+  userId: string,
+  stickerNumber: number,
+  stickerName: string,
+  rarity: 'common' | 'rare' | 'legendary'
+): Promise<{ sticker: any; collection: any }> => {
+  const { data } = await api.post(`/albums/onboarding/add-sticker`, {
+    userId,
+    stickerNumber,
+    stickerName,
+    rarity,
+  });
+  return data;
+};
+
 export default api;

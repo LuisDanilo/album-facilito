@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateAlbumDto } from './albums.dto';
+import { CreateStickerDto } from './albums.dto';
 import { AlbumsService } from './albums.service';
 
 @Controller('albums')
@@ -37,5 +38,35 @@ export class AlbumsController {
   @ApiResponse({ status: 201, description: 'Album created' })
   create(@Body() createAlbumDto: CreateAlbumDto) {
     return this.albumsService.create(createAlbumDto);
+  }
+
+  @Post('/:id/stickers')
+  @ApiOperation({ summary: 'Add sticker to album' })
+  @ApiParam({ name: 'id', description: 'Album ID' })
+  @ApiResponse({ status: 201, description: 'Sticker added to album' })
+  @ApiResponse({ status: 400, description: 'Invalid sticker data' })
+  addStickerToAlbum(@Param('id') id: string, @Body() createStickerDto: CreateStickerDto) {
+    return this.albumsService.addStickerToAlbum(id, createStickerDto);
+  }
+
+  @Post('/onboarding/add-sticker')
+  @ApiOperation({ summary: 'Add sticker to user collection during onboarding' })
+  @ApiResponse({ status: 200, description: 'Sticker added to user collection' })
+  @ApiResponse({ status: 400, description: 'Invalid sticker data' })
+  async addStickerToUserCollection(
+    @Body()
+    body: {
+      userId: string;
+      stickerNumber: number;
+      stickerName: string;
+      rarity: 'common' | 'rare' | 'legendary';
+    }
+  ) {
+    return this.albumsService.addStickerToUserCollection(
+      body.userId,
+      body.stickerNumber,
+      body.stickerName,
+      body.rarity
+    );
   }
 }

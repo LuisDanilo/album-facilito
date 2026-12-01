@@ -100,3 +100,13 @@ Se activa el modo plan en Claude y se le solicita agregar una caracteristica con
 Create a simple signup/login using email and password. For sign up ask extra field "name". After login redirect to dashboard /username. Use JWT to handle authentication.
 ```
 
+# Tercer feature con Spec Driven Development
+Se inicia una nueva sesión de Claude y se agrega al context de la sesión las siguientes instrucciones
+```text
+For this session we need to follow the spec driven development workflow: spec, plan, tasks and implement.
+For spec, plan and tasks create documents when you have the information: spec.md, plan.md and tasks.md.
+Spec document should consider the intention of the change we need to follow.
+Plan document should consider technical details and the spec file. Should organize work in phases.
+Tasks document should use plan file to create tasks with an indicator. A tasks is marked as completed when we indicate we are ready for implementation.
+I want to create an onboarding flow so that users who create an account add a sticker to their album in the same session; this will help company with its aquisition strategy.
+```
