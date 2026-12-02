@@ -2,6 +2,33 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateAlbumDto } from './albums.dto';
 import { CreateStickerDto } from './albums.dto';
 
+export type Timeframe = 'all_time' | 'week' | 'month';
+
+export interface TopSticker {
+  id: string;
+  number: number;
+  name: string;
+  imageUrl?: string;
+  rarity: 'common' | 'rare' | 'legendary';
+  timesCollected: number;
+  rank: number;
+}
+
+export interface LikedAlbum {
+  id: string;
+  name: string;
+  description?: string;
+  imageUrl?: string;
+  totalStickers: number;
+  timesLiked: number;
+  rank: number;
+}
+
+const TIMEFRAME_DURATION_MS: Record<Exclude<Timeframe, 'all_time'>, number> = {
+  week: 7 * 24 * 60 * 60 * 1000,
+  month: 30 * 24 * 60 * 60 * 1000,
+};
+
 export interface Sticker {
   id: string;
   albumId: string;
@@ -9,6 +36,7 @@ export interface Sticker {
   name: string;
   imageUrl?: string;
   rarity: 'common' | 'rare' | 'legendary';
+  createdAt: Date;
 }
 
 export interface Album {
@@ -20,6 +48,14 @@ export interface Album {
   createdAt: Date;
   updatedAt: Date;
   stickers: Sticker[];
+  likes: AlbumLike[];
+}
+
+export interface AlbumLike {
+  id: string;
+  albumId: string;
+  userId: string;
+  createdAt: Date;
 }
 
 export interface UserCollection {
@@ -28,6 +64,7 @@ export interface UserCollection {
   stickerId: string;
   status: 'have' | 'need' | 'duplicate';
   quantity: number;
+  createdAt: Date;
 }
 
 @Injectable()
@@ -40,15 +77,17 @@ export class AlbumsService {
   seedData() {
     if (this.albums.length > 0) return;
 
+    const now = new Date();
     const album: Album = {
       id: '1',
       name: "Cody's Sticker Album",
       description: 'Album de stickers de Cody',
       totalStickers: 100,
       imageUrl: '/cody-album-cover.jpg',
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      createdAt: now,
+      updatedAt: now,
       stickers: [],
+      likes: [],
     };
 
     // Create 100 stickers
@@ -59,6 +98,7 @@ export class AlbumsService {
         number: i,
         name: `Sticker #${i}`,
         rarity: i % 10 === 0 ? 'legendary' : i % 5 === 0 ? 'rare' : 'common',
+        createdAt: now,
       };
       this.stickers.push(sticker);
       album.stickers.push(sticker);
@@ -74,8 +114,19 @@ export class AlbumsService {
         stickerId: `${i}`,
         status: i <= 5 ? 'have' : 'need',
         quantity: 1,
+        createdAt: now,
       };
       this.userCollections.push(collection);
+    }
+
+    // Seed likes so the first album starts ranked above the rest
+    for (let userId = 1; userId <= 3; userId++) {
+      album.likes.push({
+        id: `like-1-${userId}`,
+        albumId: '1',
+        userId: `user-${userId}`,
+        createdAt: now,
+      });
     }
   }
 
@@ -109,6 +160,7 @@ export class AlbumsService {
       createdAt: now,
       updatedAt: now,
       stickers: [],
+      likes: [],
     };
 
     this.albums.push(album);
@@ -167,6 +219,7 @@ export class AlbumsService {
       name: createStickerDto.name,
       imageUrl: createStickerDto.imageUrl,
       rarity: createStickerDto.rarity ?? 'common',
+      createdAt: new Date(),
     };
 
     this.stickers.push(newSticker);
@@ -199,6 +252,7 @@ export class AlbumsService {
         number: stickerNumber,
         name: stickerName,
         rarity,
+        createdAt: new Date(),
       };
       this.stickers.push(sticker);
       // Add to album's sticker list if album exists
@@ -217,6 +271,7 @@ export class AlbumsService {
         stickerId: sticker.id,
         status: 'have',
         quantity: 1,
+        createdAt: new Date(),
       } as UserCollection;
       this.userCollections.push(collection);
     } else {
@@ -226,5 +281,100 @@ export class AlbumsService {
     }
 
     return { sticker, collection };
+  }
+
+  getTopStickers(limit: number, timeframe: Timeframe = 'all_time', albumId?: string): TopSticker[] {
+    this.seedData();
+
+    const since =
+      timeframe === 'all_time' ? 0 : Date.now() - TIMEFRAME_DURATION_MS[timeframe];
+
+    const counts = new Map<string, number>();
+    for (const collection of this.userCollections) {
+      if (collection.status !== 'have') continue;
+      if (collection.createdAt.getTime() < since) continue;
+      counts.set(collection.stickerId, (counts.get(collection.stickerId) ?? 0) + 1);
+    }
+
+    const ranked = this.stickers
+      .filter(s => !albumId || s.albumId === albumId)
+      .map(sticker => ({
+        sticker,
+        timesCollected: counts.get(sticker.id) ?? 0,
+      }))
+      .sort(
+        (a, b) =>
+          b.timesCollected - a.timesCollected || a.sticker.number - b.sticker.number
+      )
+      .slice(0, limit);
+
+    return ranked.map(({ sticker, timesCollected }, index) => ({
+      id: sticker.id,
+      number: sticker.number,
+      name: sticker.name,
+      imageUrl: sticker.imageUrl,
+      rarity: sticker.rarity,
+      timesCollected,
+      rank: index + 1,
+    }));
+  }
+
+  getLikedAlbums(limit: number, timeframe: Timeframe = 'month'): LikedAlbum[] {
+    this.seedData();
+
+    const since =
+      timeframe === 'all_time' ? 0 : Date.now() - TIMEFRAME_DURATION_MS[timeframe];
+
+    const ranked = this.albums
+      .map(album => ({
+        album,
+        timesLiked: album.likes.filter(like => like.createdAt.getTime() >= since).length,
+      }))
+      .sort(
+        (a, b) =>
+          b.timesLiked - a.timesLiked ||
+          a.album.createdAt.getTime() - b.album.createdAt.getTime()
+      )
+      .slice(0, limit);
+
+    return ranked.map(({ album, timesLiked }, index) => ({
+      id: album.id,
+      name: album.name,
+      description: album.description,
+      imageUrl: album.imageUrl,
+      totalStickers: album.totalStickers,
+      timesLiked,
+      rank: index + 1,
+    }));
+  }
+
+  likeAlbum(albumId: string, userId: string): void {
+    this.seedData();
+
+    const album = this.albums.find(a => a.id === albumId);
+    if (!album) {
+      throw new NotFoundException(`Album with ID ${albumId} not found`);
+    }
+
+    const alreadyLiked = album.likes.some(like => like.userId === userId);
+    if (!alreadyLiked) {
+      album.likes.push({
+        id: `like-${albumId}-${userId}`,
+        albumId,
+        userId,
+        createdAt: new Date(),
+      });
+    }
+  }
+
+  unlikeAlbum(albumId: string, userId: string): void {
+    this.seedData();
+
+    const album = this.albums.find(a => a.id === albumId);
+    if (!album) {
+      throw new NotFoundException(`Album with ID ${albumId} not found`);
+    }
+
+    album.likes = album.likes.filter(like => like.userId !== userId);
   }
 }

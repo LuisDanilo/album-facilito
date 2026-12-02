@@ -53,6 +53,58 @@ export const fetchStickers = async (albumId: string): Promise<Sticker[]> => {
   return data;
 };
 
+export interface TopSticker {
+  id: string;
+  number: number;
+  name: string;
+  imageUrl?: string;
+  rarity: 'common' | 'rare' | 'legendary';
+  timesCollected: number;
+  rank: number;
+}
+
+export interface LikedAlbum {
+  id: string;
+  name: string;
+  description?: string;
+  imageUrl?: string;
+  totalStickers: number;
+  timesLiked: number;
+  rank: number;
+}
+
+type Timeframe = 'all_time' | 'week' | 'month';
+
+interface ApiListResponse<T> {
+  success: boolean;
+  data: { stickers?: T[]; albums?: T[] };
+}
+
+export const getTopStickers = async (
+  limit = 5,
+  timeframe: Timeframe = 'week'
+): Promise<TopSticker[]> => {
+  const { data } = await api.get<ApiListResponse<TopSticker>>('/albums/top-stickers', {
+    params: { limit, timeframe },
+  });
+  return data.data.stickers ?? [];
+};
+
+export const getLikedAlbums = async (limit = 5): Promise<LikedAlbum[]> => {
+  const { data } = await api.get<ApiListResponse<LikedAlbum>>('/albums/liked-albums', {
+    params: { limit },
+  });
+  return data.data.albums ?? [];
+};
+
+export const likeAlbum = async (albumId: string): Promise<void> => {
+  await api.post(`/albums/${albumId}/like`);
+};
+
+export const unlikeAlbum = async (albumId: string): Promise<void> => {
+  await api.delete(`/albums/${albumId}/like`);
+};
+
 export const addStickerToUserCollection = async (
   userId: string,
   stickerNumber: number,

@@ -77,4 +77,96 @@ describe('AlbumsService', () => {
       expect(result.status).toBe('have');
     });
   });
+
+  describe('getTopStickers', () => {
+    it('should return stickers with rank starting at 1', () => {
+      const top = service.getTopStickers(10);
+      expect(top.length).toBeGreaterThan(0);
+      expect(top[0].rank).toBe(1);
+      expect(top[0]).toHaveProperty('timesCollected');
+      expect(top.length).toBeLessThanOrEqual(10);
+    });
+
+    it('should sort by collection count descending', () => {
+      const top = service.getTopStickers(10);
+      const counts = top.map(s => s.timesCollected);
+      for (let i = 1; i < counts.length; i++) {
+        expect(counts[i - 1]).toBeGreaterThanOrEqual(counts[i]);
+      }
+    });
+
+    it('should respect the limit', () => {
+      const top = service.getTopStickers(2);
+      expect(top.length).toBeLessThanOrEqual(2);
+    });
+
+    it('should filter by timeframe (week excludes old collections)', () => {
+      const all = service.getTopStickers(50, 'all_time');
+      const week = service.getTopStickers(50, 'week');
+      expect(week.length).toBeLessThanOrEqual(all.length);
+    });
+
+    it('should filter by albumId', () => {
+      const stickers = service.getStickers('1');
+      const top = service.getTopStickers(50, 'all_time', '1');
+      if (top.length > 0) {
+        const albumIds = new Set(stickers.map(s => s.id));
+        for (const entry of top) {
+          expect(albumIds.has(entry.id)).toBe(true);
+        }
+      }
+    });
+  });
+
+  describe('getLikedAlbums', () => {
+    it('should return albums with rank starting at 1', () => {
+      const liked = service.getLikedAlbums(10);
+      expect(liked.length).toBeGreaterThan(0);
+      expect(liked[0].rank).toBe(1);
+      expect(liked[0]).toHaveProperty('timesLiked');
+    });
+
+    it('should sort by like count descending', () => {
+      const liked = service.getLikedAlbums(10);
+      const counts = liked.map(a => a.timesLiked);
+      for (let i = 1; i < counts.length; i++) {
+        expect(counts[i - 1]).toBeGreaterThanOrEqual(counts[i]);
+      }
+    });
+
+    it('should respect the limit', () => {
+      const liked = service.getLikedAlbums(1);
+      expect(liked.length).toBeLessThanOrEqual(1);
+    });
+  });
+
+  describe('likeAlbum / unlikeAlbum', () => {
+    it('should like an album idempotently', () => {
+      const album = service.create({ name: 'Like Test Album', totalStickers: 10 });
+      service.likeAlbum(album.id, 'user-1');
+      service.likeAlbum(album.id, 'user-1'); // idempotent
+      const liked = service.getLikedAlbums(50, 'all_time');
+      const entry = liked.find(a => a.id === album.id);
+      expect(entry).toBeDefined();
+      expect(entry!.timesLiked).toBe(1);
+    });
+
+    it('should throw NotFoundException when liking a missing album', () => {
+      expect(() => service.likeAlbum('missing-album', 'user-1')).toThrow(NotFoundException);
+    });
+
+    it('should remove a like with unlikeAlbum', () => {
+      const album = service.create({ name: 'Unlike Test Album', totalStickers: 10 });
+      service.likeAlbum(album.id, 'new-user');
+      const before = service.getLikedAlbums(50, 'all_time').find(a => a.id === album.id);
+      expect(before?.timesLiked).toBe(1);
+      service.unlikeAlbum(album.id, 'new-user');
+      const after = service.getLikedAlbums(50, 'all_time').find(a => a.id === album.id);
+      expect(after?.timesLiked ?? 0).toBe(0);
+    });
+
+    it('should throw NotFoundException when unliking a missing album', () => {
+      expect(() => service.unlikeAlbum('missing-album', 'user-1')).toThrow(NotFoundException);
+    });
+  });
 });

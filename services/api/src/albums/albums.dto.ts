@@ -1,5 +1,54 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
+import {
+  IsIn,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Max,
+  Min,
+} from 'class-validator';
+
+export class TopStickersQueryDto {
+  @ApiPropertyOptional({ description: 'Maximum stickers to return', default: 10, minimum: 1, maximum: 50 })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  limit?: number;
+
+  @ApiPropertyOptional({
+    description: 'Popularity timeframe',
+    enum: ['all_time', 'week', 'month'],
+    default: 'all_time',
+  })
+  @IsOptional()
+  @IsIn(['all_time', 'week', 'month'])
+  timeframe?: 'all_time' | 'week' | 'month';
+
+  @ApiPropertyOptional({ description: 'Filter stickers by album ID' })
+  @IsOptional()
+  @IsString()
+  albumId?: string;
+}
+
+export class LikedAlbumsQueryDto {
+  @ApiPropertyOptional({ description: 'Maximum albums to return', default: 5, minimum: 1, maximum: 50 })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  limit?: number;
+
+  @ApiPropertyOptional({
+    description: 'Popularity timeframe',
+    enum: ['all_time', 'week', 'month'],
+    default: 'month',
+  })
+  @IsOptional()
+  @IsIn(['all_time', 'week', 'month'])
+  timeframe?: 'all_time' | 'week' | 'month';
+}
 
 export class CreateAlbumDto {
   @ApiProperty({ description: 'Album name', example: "Cody's Sticker Album" })

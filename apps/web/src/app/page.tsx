@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
-import { Grid, Typography, Container, CircularProgress, Box } from '@mui/material';
+import { Grid, Typography, Container, CircularProgress, Box, Divider } from '@mui/material';
 import { AlbumCard } from '@/components/AlbumCard';
+import { TopStickersSection } from '@/components/home/TopStickersSection';
+import { LikedAlbumsSection } from '@/components/home/LikedAlbumsSection';
 import { fetchAlbums, Album } from '@/services/api';
 
 export const dynamic = 'force-dynamic';
@@ -54,6 +56,9 @@ export default async function HomePage() {
       <Suspense fallback={<CircularProgress sx={{ mx: 'auto', my: 4 }} />}>
         <AlbumGrid albums={albums} />
       </Suspense>
+      <Divider sx={{ my: 2 }} />
+      <TopStickersSection />
+      <LikedAlbumsSection />
     </Container>
   );
 }
