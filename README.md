@@ -95,14 +95,14 @@ In backend application project use skills agent-nestjs-skills.
 Create tests for both using skill bdd-gherkin.
 ```
 
-# Segundo feature con plan mode
+## Segundo feature con plan mode
 Se activa el modo plan en Claude y se le solicita agregar una caracteristica con el siguiente prompt
 
 ```text
 Create a simple signup/login using email and password. For sign up ask extra field "name". After login redirect to dashboard /username. Use JWT to handle authentication.
 ```
 
-# Tercer feature con Spec Driven Development
+## Tercer feature con Spec Driven Development
 Se inicia una nueva sesión de Claude y se agrega al context de la sesión las siguientes instrucciones
 
 ```text
@@ -114,7 +114,7 @@ Tasks document should use plan file to create tasks with an indicator. A tasks i
 I want to create an onboarding flow so that users who create an account add a sticker to their album in the same session; this will help company with its aquisition strategy.
 ```
 
-# Cuarta feature con Spec Driven Development y OpenSpec
+## Cuarta feature con Spec Driven Development y OpenSpec
 Se instala el framework **OpenSpec** que agrega una serie de herramientas a nuestros agentes para desarrollar con SDD.
 Luego, se inicializa en el proyecto.
 
@@ -132,3 +132,5 @@ We need a top stickers and albums linked in home page to generate engagement.
 ```
 
 Cuando finalice el feature se puede consolidar los documentos md creados con el comando ```/openspec-archive-change```
+
+## Worktrees
