@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Album } from "@/types/album";
 import {
   Card,
@@ -19,6 +20,19 @@ interface AlbumCardProps {
 }
 
 export default function AlbumCard({ album, stickerCount = 0 }: AlbumCardProps) {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  // Check for reduced motion preference on mount
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handler = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    mediaQuery.addEventListener("change", handler);
+    return () => mediaQuery.removeEventListener("change", handler);
+  }, []);
+
   const progress =
     album.totalStickers > 0 ? (stickerCount / album.totalStickers) * 100 : 0;
 
@@ -29,8 +43,22 @@ export default function AlbumCard({ album, stickerCount = 0 }: AlbumCardProps) {
     return "success";
   };
 
+  // Animation styles
+  const cardHoverStyles = {
+    transition: prefersReducedMotion ? "none" : "box-shadow 200ms ease-out, transform 200ms ease-out",
+    "&:hover": {
+      boxShadow: 4,
+      transform: "translateY(-4px)",
+    },
+  };
+
   return (
-    <Card component={Link} href={`/albums/${album.id}`} variant="outlined">
+    <Card
+      component={Link}
+      href={`/albums/${album.id}`}
+      variant="outlined"
+      sx={{ ...cardHoverStyles }}
+    >
       <CardMedia
         component="img"
         height="180"
