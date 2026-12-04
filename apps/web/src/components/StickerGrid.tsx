@@ -6,6 +6,7 @@ import StickerCard from "./StickerCard";
 
 interface StickerGridProps {
   stickers: Sticker[];
+  albumId?: string;
   status?: "have" | "need" | "duplicate";
   onStatusChange?: (
     _stickerId: string,
@@ -15,6 +16,7 @@ interface StickerGridProps {
 
 export default function StickerGrid({
   stickers,
+  albumId,
   status = "need",
   onStatusChange,
 }: StickerGridProps) {
@@ -26,6 +28,7 @@ export default function StickerGrid({
         <Grid item key={sticker.id} xs={12} sm={6} md={4} lg={columns}>
           <StickerCard
             sticker={sticker}
+            albumId={albumId}
             status={status}
             onStatusChange={onStatusChange}
           />

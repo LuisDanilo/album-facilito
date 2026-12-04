@@ -1,6 +1,7 @@
 "use client";
 
 import { Sticker } from "@/types/album";
+import { useRouter } from "next/navigation";
 import {
   Card,
   CardMedia,
@@ -15,6 +16,7 @@ import { Favorite, FavoriteBorder, ContentCopy } from "@mui/icons-material";
 
 interface StickerCardProps {
   sticker: Sticker;
+  albumId?: string;
   status?: "have" | "need" | "duplicate";
   onStatusChange?: (
     _stickerId: string,
@@ -55,10 +57,12 @@ const STATUS_ICONS = {
 
 export default function StickerCard({
   sticker,
+  albumId,
   status = "need",
   onStatusChange,
   showStatus = true,
 }: StickerCardProps) {
+  const router = useRouter();
   const rarityColor = RARITY_COLORS[sticker.rarity] as
     "default" | "warning" | "secondary";
   const statusColor = STATUS_COLORS[status];
@@ -78,10 +82,17 @@ export default function StickerCard({
     }
   };
 
+  const handleCardClick = () => {
+    if (albumId) {
+      router.push(`/albums/${albumId}/stickers/${sticker.id}`);
+    }
+  };
+
   return (
     <Card
       variant="outlined"
-      sx={{ height: "100%", display: "flex", flexDirection: "column" }}
+      sx={{ height: "100%", display: "flex", flexDirection: "column", cursor: albumId ? "pointer" : "default" }}
+      onClick={albumId ? handleCardClick : undefined}
     >
       <CardMedia
         component="img"
