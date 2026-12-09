@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { AlbumCard } from '@/components/AlbumCard';
+import AlbumCard from '@/components/AlbumCard';
 
 describe('AlbumCard', () => {
   const mockAlbum = {

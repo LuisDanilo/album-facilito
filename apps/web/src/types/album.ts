@@ -6,6 +6,7 @@ export interface Album {
   imageUrl?: string;
   createdAt: string;
   updatedAt: string;
+  progress?: number;
 }
 
 export interface Sticker {

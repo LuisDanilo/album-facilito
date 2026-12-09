@@ -3,13 +3,10 @@ const path = require('path');
 
 const nextConfig = {
   reactStrictMode: true,
-  // Use webpack instead of Turbopack for compatibility
-  webpack: (config) => {
-    config.resolve.alias = {
-      ...config.resolve.alias,
+  turbopack: {
+    resolveAlias: {
       "@": path.join(__dirname, "src"),
-    }
-    return config
+    },
   },
 };
 
