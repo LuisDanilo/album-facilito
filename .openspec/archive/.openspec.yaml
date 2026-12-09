@@ -1,0 +1,5 @@
+proposal: proposal.md
+specs:
+  - specs/micro-animations/spec.md
+design: design.md
+tasks: tasks.md
