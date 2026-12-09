@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Sticker } from "@/types/album";
 import { useRouter } from "next/navigation";
 import {
@@ -22,6 +23,7 @@ interface StickerCardProps {
     _stickerId: string,
     _status: "have" | "need" | "duplicate",
   ) => void;
+  onClick?: () => void;
   showStatus?: boolean;
 }
 
@@ -60,6 +62,7 @@ export default function StickerCard({
   albumId,
   status = "need",
   onStatusChange,
+  onClick,
   showStatus = true,
 }: StickerCardProps) {
   const router = useRouter();
@@ -67,6 +70,20 @@ export default function StickerCard({
     "default" | "warning" | "secondary";
   const statusColor = STATUS_COLORS[status];
   const StatusIcon = STATUS_ICONS[status];
+
+  const [isClicking, setIsClicking] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  // Check for reduced motion preference on mount
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handler = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    mediaQuery.addEventListener("change", handler);
+    return () => mediaQuery.removeEventListener("change", handler);
+  }, []);
 
   const handleStatusClick = (event: React.MouseEvent) => {
     event.stopPropagation();
@@ -79,6 +96,18 @@ export default function StickerCard({
       const currentIndex = statuses.indexOf(status);
       const nextStatus = statuses[(currentIndex + 1) % statuses.length];
       onStatusChange(sticker.id, nextStatus);
+
+      // Trigger click animation if not reduced motion
+      if (!prefersReducedMotion) {
+        setIsClicking(true);
+        setTimeout(() => setIsClicking(false), 150);
+      }
+    }
+  };
+
+  const handleCardClick = () => {
+    if (onClick) {
+      onClick();
     }
   };
 
@@ -86,6 +115,19 @@ export default function StickerCard({
     if (albumId) {
       router.push(`/albums/${albumId}/stickers/${sticker.id}`);
     }
+  // Animation styles
+  const cardHoverStyles = {
+    transition: prefersReducedMotion ? "none" : "transform 200ms ease-out, box-shadow 200ms ease-out",
+    "&:hover": {
+      transform: "scale(1.02)",
+      boxShadow: 3,
+      zIndex: 1,
+    },
+  };
+
+  const clickButtonStyles = {
+    transition: prefersReducedMotion ? "none" : "transform 150ms ease-in-out",
+    transform: isClicking ? "scale(0.95) rotate(180deg)" : "scale(1)",
   };
 
   return (
@@ -164,7 +206,7 @@ export default function StickerCard({
                 size="small"
                 onClick={handleStatusClick}
                 aria-label={`Cambiar estado de ${sticker.name}`}
-                sx={{ p: 0.5 }}
+                sx={{ p: 0.5, ...clickButtonStyles }}
               >
                 <Typography variant="caption" color="text.secondary">
                   ⇄

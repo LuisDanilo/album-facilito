@@ -12,6 +12,7 @@ interface StickerGridProps {
     _stickerId: string,
     _status: "have" | "need" | "duplicate",
   ) => void;
+  onStickerClick?: (_sticker: Sticker) => void;
 }
 
 export default function StickerGrid({
@@ -19,6 +20,7 @@ export default function StickerGrid({
   albumId,
   status = "need",
   onStatusChange,
+  onStickerClick,
 }: StickerGridProps) {
   const columns = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
 
@@ -31,6 +33,7 @@ export default function StickerGrid({
             albumId={albumId}
             status={status}
             onStatusChange={onStatusChange}
+            onClick={() => onStickerClick?.(sticker)}
           />
         </Grid>
       ))}
