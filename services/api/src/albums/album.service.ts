@@ -76,6 +76,14 @@ export class AlbumService {
     return Array.from(this.stickers.values()).filter(sticker => sticker.albumId === albumId);
   }
 
+  getStickerById(albumId: string, stickerId: string): Sticker {
+    const sticker = this.stickers.get(stickerId);
+    if (!sticker || sticker.albumId !== albumId) {
+      throw new NotFoundException(`Sticker with ID ${stickerId} not found in album ${albumId}`);
+    }
+    return sticker;
+  }
+
   createAlbum(
     name: string,
     description?: string,

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Container, Box, Typography, Button } from "@mui/material";
 import { Album, Sticker } from "@/types/album";
 import StickerGrid from "@/components/StickerGrid";
+import { ShareButton } from "@/components/ShareButton";
 import StickerBigScreen from "@/components/StickerBigScreen";
 
 interface AlbumDetailClientProps {
@@ -40,11 +41,14 @@ export default function AlbumDetailClient({
     );
   }
 
+  const shareUrl = `${window.location.origin}/albums/${album.id}`;
+  const shareTitle = album.name;
+
   return (
-    <>
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Box sx={{ mb: 4 }}>
-          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Box sx={{ mb: 4 }}>
+        <Box sx={{ display: "flex", alignItems: "center", mb: 2, justifyContent: "space-between" }}>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
             <Box sx={{ mr: 2 }}>
               <Image
                 src={album.imageUrl || "/images/album-default.jpg"}
@@ -65,6 +69,20 @@ export default function AlbumDetailClient({
               )}
             </Box>
           </Box>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <ShareButton shareUrl={shareUrl} shareTitle={shareTitle} size="medium" />
+            <Button
+              variant="contained"
+              color="primary"
+              component="a"
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{ marginTop: 1 }}
+            >
+              ← Volver a álbumes
+            </Button>
+          </Box>
           <Button
             variant="contained"
             color="primary"
@@ -77,28 +95,29 @@ export default function AlbumDetailClient({
             ← Volver a álbumes
           </Button>
         </Box>
+      </Box>
 
-        <Box sx={{ mt: 4 }}>
-          <Typography variant="h6" component="h3">
-            Colección de stickers ({stickers.length})
+      <Box sx={{ mt: 4 }}>
+        <Typography variant="h6" component="h3">
+          Colección de stickers ({stickers.length})
+        </Typography>
+        {stickers.length === 0 && (
+          <Typography variant="body1" color="text.secondary">
+            No hay stickers disponibles para este álbum
           </Typography>
-          {stickers.length === 0 && (
-            <Typography variant="body1" color="text.secondary">
-              No hay stickers disponibles para este álbum
-            </Typography>
-          )}
-          <StickerGrid
-            stickers={stickers}
-            onStickerClick={handleStickerClick}
-          />
-        </Box>
-      </Container>
+        )}
+        <StickerGrid
+          stickers={stickers}
+          onStickerClick={handleStickerClick}
+        />
+      </Box>
+    </Container>
 
-      <StickerBigScreen
-        sticker={bigScreenSticker}
-        isOpen={isBigScreenOpen}
-        onClose={handleBigScreenClose}
-      />
+    <StickerBigScreen
+      sticker={bigScreenSticker}
+      isOpen={isBigScreenOpen}
+      onClose={handleBigScreenClose}
+    />
     </>
   );
 }

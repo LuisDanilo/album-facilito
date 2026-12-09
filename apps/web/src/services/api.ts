@@ -26,6 +26,14 @@ export async function fetchStickers(albumId: string): Promise<Sticker[]> {
   return response.json();
 }
 
+export async function fetchSticker(albumId: string, stickerId: string): Promise<Sticker> {
+  const response = await fetch(`${API_BASE}/albums/${albumId}/stickers/${stickerId}`);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch sticker ${stickerId} for album ${albumId}`);
+  }
+  return response.json();
+}
+
 export interface AlbumWithStickers extends Album {
   stickers: Sticker[];
 }

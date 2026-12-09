@@ -49,6 +49,27 @@ export class AlbumController {
     return this.albumService.getStickersByAlbumId(id);
   }
 
+  @Get(':albumId/stickers/:stickerId')
+  @ApiOperation({ summary: 'Get a single sticker by ID' })
+  @ApiParam({
+    name: 'albumId',
+    description: 'Album UUID',
+    example: 'c1f2a3b4-5d6e-7f8a-9b0c-1d2e3f4a5b6c',
+  })
+  @ApiParam({
+    name: 'stickerId',
+    description: 'Sticker UUID',
+    example: 'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Return sticker details',
+  })
+  @ApiResponse({ status: 404, description: 'Sticker not found' })
+  findSticker(@Param('albumId') albumId: string, @Param('stickerId') stickerId: string) {
+    return this.albumService.getStickerById(albumId, stickerId);
+  }
+
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Create a new album' })
