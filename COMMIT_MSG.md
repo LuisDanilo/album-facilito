@@ -14,6 +14,7 @@
 ## Commit Messages for This Session
 
 ### 1. Add BDD testing dependencies
+
 ```
 feat(testing): add Cucumber and Cypress Cucumber preprocessor for BDD testing
   - Add @badeball/cypress-cucumber-preprocessor to web app
@@ -22,6 +23,7 @@ feat(testing): add Cucumber and Cypress Cucumber preprocessor for BDD testing
 ```
 
 ### 2. Create BDD testing skill
+
 ```
 docs: add bdd-gherkin skill for NextJS and NestJS BDD testing
   - Create comprehensive skill documentation at /home/luisd/.claude/skills/bdd-gherkin.md
@@ -30,6 +32,7 @@ docs: add bdd-gherkin skill for NextJS and NestJS BDD testing
 ```
 
 ### 3. Update project configurations
+
 ```
 chore: update package.json files with BDD test scripts
   - Add cypress:open, cypress:run, cypress:browser scripts to web app

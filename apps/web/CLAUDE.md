@@ -50,6 +50,7 @@ web/
 ## Key Features
 
 ### Pages
+
 - **Home/Landing**: Overview of albums, quick stats
 - **Album List**: Browse all available albums
 - **Album Detail**: View album with all stickers, progress bar
@@ -58,6 +59,7 @@ web/
 - **Profile/Settings**: User account management
 
 ### Components (MUI-based)
+
 - `AlbumCard`: Display album thumbnail with MUI Card and progress
 - `StickerGrid`: Grid of stickers with MUI Grid and status indicators
 - `StickerCard`: Individual sticker with MUI Card, have/need/duplicate toggle
@@ -66,36 +68,37 @@ web/
 - `AuthForms`: Login/Register forms with MUI TextField and Buttons
 
 ### Types (Planned)
+
 ```typescript
 // types/album.ts
 interface Album {
-  id: string
-  name: string
-  description: string
-  totalStickers: number
-  imageUrl?: string
-  createdAt: string
-  updatedAt: string
+  id: string;
+  name: string;
+  description: string;
+  totalStickers: number;
+  imageUrl?: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 interface Sticker {
-  id: string
-  albumId: string
-  number: number
-  name: string
-  imageUrl?: string
-  rarity: 'common' | 'rare' | 'legendary'
+  id: string;
+  albumId: string;
+  number: number;
+  name: string;
+  imageUrl?: string;
+  rarity: "common" | "rare" | "legendary";
 }
 
-type StickerStatus = 'have' | 'need' | 'duplicate'
+type StickerStatus = "have" | "need" | "duplicate";
 
 interface UserSticker {
-  id: string
-  userId: string
-  stickerId: string
-  status: StickerStatus
-  quantity: number
-  updatedAt: string
+  id: string;
+  userId: string;
+  stickerId: string;
+  status: StickerStatus;
+  quantity: number;
+  updatedAt: string;
 }
 ```
 
@@ -104,6 +107,7 @@ interface UserSticker {
 Connects to backend at `services/api`
 
 ### API Client (Suggested)
+
 ```typescript
 // src/services/api.ts
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
@@ -206,43 +210,43 @@ pnpm run format
 
 ## Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `NEXT_PUBLIC_API_URL` | Backend API base URL | Yes |
-| `NEXT_PUBLIC_APP_NAME` | Application name | No |
+| Variable        | Description          | Required |
+| --------------- | -------------------- | -------- |
+| `VITE_API_URL`  | Backend API base URL | Yes      |
+| `VITE_APP_NAME` | Application name     | No       |
 
 ## TypeScript Types (Planned)
 
 ```typescript
 // types/album.ts
 interface Album {
-  id: string
-  name: string
-  description: string
-  totalStickers: number
-  imageUrl?: string
-  createdAt: string
-  updatedAt: string
+  id: string;
+  name: string;
+  description: string;
+  totalStickers: number;
+  imageUrl?: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 interface Sticker {
-  id: string
-  albumId: string
-  number: number
-  name: string
-  imageUrl?: string
-  rarity: 'common' | 'rare' | 'legendary'
+  id: string;
+  albumId: string;
+  number: number;
+  name: string;
+  imageUrl?: string;
+  rarity: "common" | "rare" | "legendary";
 }
 
-type StickerStatus = 'have' | 'need' | 'duplicate'
+type StickerStatus = "have" | "need" | "duplicate";
 
 interface UserSticker {
-  id: string
-  userId: string
-  stickerId: string
-  status: StickerStatus
-  quantity: number
-  updatedAt: string
+  id: string;
+  userId: string;
+  stickerId: string;
+  status: StickerStatus;
+  quantity: number;
+  updatedAt: string;
 }
 ```
 

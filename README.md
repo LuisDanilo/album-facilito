@@ -1,4 +1,5 @@
 ## Setup CLAUDE.md
+
 Se solicita a Claude crear los archivos CLAUDE.md con el siguiente prompt
 
 ```txt
@@ -8,9 +9,10 @@ Create CLAUDE.md files for album-facilito. The root claude file should have over
 A continuación se configura el contexto del proyecto, entre cada setup se recomienda reiniciar claude para que tenga siempre el ultimo contexto.
 
 ## Setup Context7
+
 **[Context7](https://context7.com/)** es una plataforma para mantener actualizado a agentes de AI respecto a las herramientas que utilizan, ejemplo: Si un modelo fue entrenado con código de NextJS, pero dicho framework se actualiza el o los agentes que usen ese modelo no se enteran de dichos cambios porque su entrenamiento se hizo con una versión anterior, es en ese sentido que Context7 soluciona esa carencia de los modelos de IA, logrando mantener actualizado a los mismos.
 
-Se realiza el registro en la plataforma, y posteriormente se instala y configura Context7 como un MCP. 
+Se realiza el registro en la plataforma, y posteriormente se instala y configura Context7 como un MCP.
 
 ```bash
 npx ctx7 setup
@@ -25,6 +27,7 @@ When installing or developing software use context7 MCP.
 Reiniciar claude para que tome los cambios como parte del contexto.
 
 ## Setup Monorepo con Turborepo
+
 Se solicita a Clade que configure un monorepo en esta carpeta/proyecto con el siguiente prompt
 
 ```text
@@ -32,6 +35,7 @@ Use this folder to setup a monorepo for album-facilito project using the latest 
 ```
 
 ## Setup Backend API NestJS
+
 Se solicita a Claude que cree una api con NestJS con el siguiente prompt
 
 ```text
@@ -39,6 +43,7 @@ Create an API for album-facilito project using nestjs latest version using types
 ```
 
 ## Setup Frontend NextJS
+
 Se solicita a Claude que cree un app web con NextJS con el siguiente prompt
 
 ```text
@@ -46,6 +51,7 @@ Create a frontend NextJS 16 application using Typescript and MUI. Just do the se
 ```
 
 ## Agregar skills
+
 Se agregan las siguientes skills para frontend
 
 ```bash
@@ -54,7 +60,6 @@ npx skills add https://github.com/vercel-labs/openreview --skill next-best-pract
 # React best practices
 npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices
 ```
-
 
 Se agregan las siguientes skills para backend
 

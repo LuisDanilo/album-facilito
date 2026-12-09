@@ -119,22 +119,23 @@ pnpm run test:coverage
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/` | Health check |
-| POST | `/api/auth/register` | Register new user |
-| POST | `/api/auth/login` | Login user |
-| GET | `/api/albums` | List all albums |
-| GET | `/api/albums/:id` | Get album details with stickers |
-| POST | `/api/albums` | Create new album |
-| GET | `/api/albums/:id/stickers` | List stickers for an album |
-| POST | `/api/albums/:id/stickers` | Add sticker to album |
-| GET | `/api/users/me/collection` | Get user's sticker collection |
-| PATCH | `/api/users/me/collection/:stickerId` | Update stickers status |
+| Method | Endpoint                              | Description                     |
+| ------ | ------------------------------------- | ------------------------------- |
+| GET    | `/`                                   | Health check                    |
+| POST   | `/api/auth/register`                  | Register new user               |
+| POST   | `/api/auth/login`                     | Login user                      |
+| GET    | `/api/albums`                         | List all albums                 |
+| GET    | `/api/albums/:id`                     | Get album details with stickers |
+| POST   | `/api/albums`                         | Create new album                |
+| GET    | `/api/albums/:id/stickers`            | List stickers for an album      |
+| POST   | `/api/albums/:id/stickers`            | Add sticker to album            |
+| GET    | `/api/users/me/collection`            | Get user's sticker collection   |
+| PATCH  | `/api/users/me/collection/:stickerId` | Update stickers status          |
 
 ## Data Models (Planned)
 
 ### Album
+
 - `id`: string (UUID)
 - `name`: string
 - `description`: string
@@ -144,6 +145,7 @@ pnpm run test:coverage
 - `updatedAt`: Date
 
 ### Sticker
+
 - `id`: string (UUID)
 - `albumId`: string (foreign key)
 - `number`: number (sticker number in album)
@@ -152,6 +154,7 @@ pnpm run test:coverage
 - `rarity`: 'common' | 'rare' | 'legendary'
 
 ### UserCollection
+
 - `id`: string (UUID)
 - `userId`: string (foreign key)
 - `stickerId`: string (foreign key)
@@ -160,6 +163,7 @@ pnpm run test:coverage
 - `updatedAt`: Date
 
 ### User
+
 - `id`: string (UUID)
 - `email`: string (unique)
 - `passwordHash`: string
@@ -168,14 +172,14 @@ pnpm run test:coverage
 
 ## Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `PORT` | Server port | No (default: 5000) |
-| `NODE_ENV` | Environment (development/production) | No |
-| `DATABASE_URL` | Database connection string | Yes |
-| `JWT_SECRET` | Secret for JWT tokens | Yes |
-| `JWT_EXPIRES_IN` | Token expiration (e.g., "7d") | No (default: "7d") |
-| `BCRYPT_SALT_ROUNDS` | Bcrypt salt rounds | No (default: 10) |
+| Variable             | Description                          | Required           |
+| -------------------- | ------------------------------------ | ------------------ |
+| `PORT`               | Server port                          | No (default: 5000) |
+| `NODE_ENV`           | Environment (development/production) | No                 |
+| `DATABASE_URL`       | Database connection string           | Yes                |
+| `JWT_SECRET`         | Secret for JWT tokens                | Yes                |
+| `JWT_EXPIRES_IN`     | Token expiration (e.g., "7d")        | No (default: "7d") |
+| `BCRYPT_SALT_ROUNDS` | Bcrypt salt rounds                   | No (default: 10)   |
 
 ## Database
 

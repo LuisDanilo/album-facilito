@@ -1,0 +1,10 @@
+# Don't reformat these files/directories with root format script
+.next/
+dist/
+node_modules/
+.pnpm-lock.yaml
+!.pnpm-lock.yaml
+claude/
+!.claude/
+services/api/node_modules/
+apps/web/node_modules/

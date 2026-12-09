@@ -1,64 +1,63 @@
-import { Suspense } from 'react';
-import { Grid, Typography, Container, CircularProgress, Box, Divider } from '@mui/material';
-import { AlbumCard } from '@/components/AlbumCard';
-import { TopStickersSection } from '@/components/home/TopStickersSection';
-import { LikedAlbumsSection } from '@/components/home/LikedAlbumsSection';
-import { fetchAlbums, Album } from '@/services/api';
+"use client";
 
-export const dynamic = 'force-dynamic';
+import { Container, Box, Typography, Button } from "@mui/material";
+import { useEffect, useState } from "react";
+import { fetchAlbums } from "@/services/api";
+import { Album } from "@/types/album";
+import AlbumCard from "@/components/AlbumCard";
 
-async function getAlbums(): Promise<Album[]> {
-  try {
-    return await fetchAlbums();
-  } catch {
-    return [];
-  }
-}
+export default function HomePage() {
+  const [albums, setAlbums] = useState<Album[]>([]);
+  const [loading, setLoading] = useState(true);
 
-function AlbumGrid({ albums }: { albums: Album[] }) {
-  if (albums.length === 0) {
+  useEffect(() => {
+    fetchAlbums()
+      .then((data) => {
+        setAlbums(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        // eslint-disable-next-line no-console
+        console.error("Error fetching albums:", error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
     return (
-      <Box sx={{ textAlign: 'center', py: 4 }}>
-        <Typography variant="h5" color="text.secondary">
-          No albums available yet
+      <Box sx={{ py: 4, textAlign: "center" }}>
+        <Typography variant="body1" color="text.secondary">
+          Cargando álbumes...
         </Typography>
       </Box>
     );
   }
 
   return (
-    <Grid container spacing={4}>
-      {albums.map(album => (
-        <Grid item key={album.id} xs={12} sm={6} md={4} lg={3}>
-          <AlbumCard
-            album={{
-              ...album,
-              progress: 15, // placeholder, will be calculated from user collection
-            }}
-          />
-        </Grid>
-      ))}
-    </Grid>
-  );
-}
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Box sx={{ mb: 4 }}>
+        <Typography variant="h2" component="h1" sx={{ mb: 2 }}>
+          Álbumes de Cody
+        </Typography>
+        <Typography variant="body1" color="text.secondary" paragraph>
+          Explora la colección de stickers de Cody
+        </Typography>
+      </Box>
 
-export default async function HomePage() {
-  const albums = await getAlbums();
+      <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 3 }}>
+        {albums.map((album) => (
+          <AlbumCard key={album.id} album={album} />
+        ))}
+      </Box>
 
-  return (
-    <Container maxWidth="xl" sx={{ py: 4 }}>
-      <Typography variant="h3" component="h1" gutterBottom sx={{ mb: 4 }}>
-        Cody&apos;s Sticker Albums
-      </Typography>
-      <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
-        Browse and track your sticker collections
-      </Typography>
-      <Suspense fallback={<CircularProgress sx={{ mx: 'auto', my: 4 }} />}>
-        <AlbumGrid albums={albums} />
-      </Suspense>
-      <Divider sx={{ my: 2 }} />
-      <TopStickersSection />
-      <LikedAlbumsSection />
+      <Button
+        variant="contained"
+        color="primary"
+        href="/albums"
+        sx={{ mt: 4, display: albums.length > 0 ? "block" : "none" }}
+      >
+        Ver todos los álbumes
+      </Button>
     </Container>
   );
 }

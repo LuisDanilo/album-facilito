@@ -50,3 +50,10 @@ And('the response should contain album details with name {string}', async functi
     throw new Error(`Expected album name "${name}", got "${body.name}"`);
   }
 });
+
+And('the album should have stickers', async () => {
+  const body = await apiClient.getBody();
+  if (!body.stickers || !Array.isArray(body.stickers) || body.stickers.length === 0) {
+    throw new Error('Album has no stickers');
+  }
+});

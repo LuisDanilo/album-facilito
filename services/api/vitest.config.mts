@@ -10,5 +10,8 @@ export default defineConfig({
       exclude: ['node_modules/', 'test/', 'dist/'],
     },
     include: ['test/**/*.test.ts', 'src/**/*.spec.ts'],
+    alias: {
+      '@': '/src',
+    },
   },
 });

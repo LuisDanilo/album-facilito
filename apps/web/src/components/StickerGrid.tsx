@@ -1,62 +1,39 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Grid, Typography, CircularProgress, Box } from '@mui/material';
-import { StickerCard } from './StickerCard';
+import { Grid } from "@mui/material";
+import { Sticker } from "@/types/album";
+import StickerCard from "./StickerCard";
 
-type Sticker = {
-  id: string;
-  albumId: string;
-  number: number;
-  name: string;
-  imageUrl?: string;
-  rarity: 'common' | 'rare' | 'legendary';
-};
-
-type StickerStatus = 'have' | 'need' | 'duplicate';
-
-interface Props {
+interface StickerGridProps {
   stickers: Sticker[];
-  statuses: Record<string, StickerStatus>;
-  onStatusChange: (stickerId: string, status: StickerStatus) => void;
-  loading?: boolean;
+  status?: "have" | "need" | "duplicate";
+  onStatusChange?: (
+    _stickerId: string,
+    _status: "have" | "need" | "duplicate",
+  ) => void;
+  onStickerClick?: (_sticker: Sticker) => void;
 }
 
-export const StickerGrid: React.FC<Props> = ({
+export default function StickerGrid({
   stickers,
-  statuses,
+  status = "need",
   onStatusChange,
-  loading = false,
-}) => {
-  if (loading) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-        <CircularProgress />
-      </Box>
-    );
-  }
-
-  if (stickers.length === 0) {
-    return (
-      <Box sx={{ textAlign: 'center', py: 4 }}>
-        <Typography variant="h6" color="text.secondary">
-          No stickers found for this album
-        </Typography>
-      </Box>
-    );
-  }
+  onStickerClick,
+}: StickerGridProps) {
+  const columns = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
 
   return (
-    <Grid container spacing={3}>
-      {stickers.map(sticker => (
-        <Grid item key={sticker.id} xs={12} sm={6} md={4} lg={3} xl={2}>
+    <Grid container spacing={2} sx={{ py: 3 }}>
+      {stickers.map((sticker) => (
+        <Grid item key={sticker.id} xs={12} sm={6} md={4} lg={columns}>
           <StickerCard
             sticker={sticker}
-            status={statuses[sticker.id] || 'need'}
+            status={status}
             onStatusChange={onStatusChange}
+            onClick={() => onStickerClick?.(sticker)}
           />
         </Grid>
       ))}
     </Grid>
   );
-};
+}
