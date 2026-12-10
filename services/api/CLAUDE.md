@@ -16,7 +16,12 @@ Backend API service for **Album Facilito** - REST API for managing albums, stick
 - **CLI**: `@nestjs/cli`
 - **Skills**:
   - **nestjs-best-practices**: Use this skill when writing, reviewing, or refactoring NestJS code to ensure proper patterns for modules, dependency injection, security, and performance.
-  - **context7-mcp**: Use this skill when asking about libraries, frameworks, API references, or needing code examples.
+
+### Skills in Component Projects
+- **apps/web/**: See `apps/web/CLAUDE.md` for Next.js and MUI-specific skills
+- **services/api/**: See `services/api/CLAUDE.md` for NestJS-specific skills
+
+- **context7-mcp**: Use this skill when asking about libraries, frameworks, API references, or needing code examples. Includes setup questions, code generation involving libraries, or mentions of specific frameworks like React, Vue, Next.js, Prisma, Supabase, etc.
 
 ## Project Structure
 

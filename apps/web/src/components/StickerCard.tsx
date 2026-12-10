@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Sticker } from "@/types/album";
 import {
   Card,
@@ -16,6 +17,7 @@ import { Favorite, FavoriteBorder, ContentCopy } from "@mui/icons-material";
 
 interface StickerCardProps {
   sticker: Sticker;
+  albumId?: string;
   status?: "have" | "need" | "duplicate";
   onStatusChange?: (
     _stickerId: string,
@@ -57,6 +59,7 @@ const STATUS_ICONS = {
 
 export default function StickerCard({
   sticker,
+  albumId,
   status = "need",
   onStatusChange,
   onClick,

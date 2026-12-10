@@ -46,7 +46,7 @@ export default function HomePage() {
 
       <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 3 }}>
         {albums.map((album) => (
-          <AlbumCard key={album.id} album={{ ...album, progress: album.progress ?? 0 }} />
+          <AlbumCard key={album.id} album={album} />
         ))}
       </Box>
 

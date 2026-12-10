@@ -6,6 +6,7 @@ import { Container, Box, Typography, Button } from "@mui/material";
 import { Album, Sticker } from "@/types/album";
 import StickerGrid from "@/components/StickerGrid";
 import StickerBigScreen from "@/components/StickerBigScreen";
+import { ShareButton } from "@/components/ShareButton";
 
 interface AlbumDetailClientProps {
   album: Album;
@@ -39,6 +40,9 @@ export default function AlbumDetailClient({
       </Box>
     );
   }
+
+  const shareUrl = `${window.location.origin}/albums/${album.id}`;
+  const shareTitle = album.name;
 
   return (
     <>
@@ -91,6 +95,9 @@ export default function AlbumDetailClient({
             stickers={stickers}
             onStickerClick={handleStickerClick}
           />
+        </Box>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <ShareButton shareUrl={shareUrl} shareTitle={shareTitle} size="medium" />
         </Box>
       </Container>
 

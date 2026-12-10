@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   createContext,
@@ -8,8 +8,8 @@ import {
   useMemo,
   useState,
   type ReactNode,
-} from 'react';
-import api, { setAuthToken } from '@/services/api';
+} from "react";
+import api, { setAuthToken } from "@/services/api";
 
 type User = {
   id: string;
@@ -36,12 +36,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const decodeToken = (token: string): User | null => {
   try {
-    const payload = token.split('.')[1];
+    const payload = token.split(".")[1];
     if (!payload) {
       return null;
     }
 
-    const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
     const decoded = JSON.parse(atob(normalized)) as {
       sub?: string;
       name?: string;
@@ -50,10 +50,6 @@ const decodeToken = (token: string): User | null => {
     };
 
     if (!decoded.sub || !decoded.name || !decoded.email) {
-      return null;
-    }
-
-    if (decoded.exp && decoded.exp * 1000 < Date.now()) {
       return null;
     }
 
@@ -67,97 +63,101 @@ const decodeToken = (token: string): User | null => {
   }
 };
 
-export const useAuth = (): AuthContextType => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+const authReducer = (state: AuthState, action: {
+  type: "SET_USER" | "SET_TOKEN" | "SET_INITIALIZED" | "LOGIN_SUCCESS" | "LOGOUT";
+  payload?: any;
+}): AuthState => {
+  switch (action.type) {
+    case "SET_USER":
+      return { ...state, user: action.payload?.user ?? null };
+    case "SET_TOKEN":
+      return { ...state, token: action.payload?.token ?? null };
+    case "SET_INITIALIZED":
+      return { ...state, initialized: true };
+    case "LOGIN_SUCCESS":
+      const user = decodeToken(action.payload?.token ?? "");
+      return {
+        user,
+        token: action.payload?.token ?? null,
+        initialized: state.initialized,
+      };
+    case "LOGOUT":
+      return { user: null, token: null, initialized: state.initialized };
+    default:
+      return state;
   }
-  return context;
 };
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [authState, setAuthState] = useState<AuthState>({
+const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const [authState, dispatch] = useReducer(authReducer, {
     user: null,
     token: null,
     initialized: false,
   });
 
+  const login = async (email: string, password: string, name: string) => {
+    try {
+      const response = await api.post("/api/auth/login", { email, password, name });
+      const token = response.data.token;
+      const user = decodeToken(token);
+      if (user && token) {
+        localStorage.setItem("token", token);
+        dispatch({ type: "LOGIN_SUCCESS", payload: { token } });
+      }
+    } catch (error) {
+      console.error("Login failed:", error);
+      throw error;
+    }
+  };
+
+  const signup = async (email: string, password: string, name: string) => {
+    try {
+      const response = await api.post("/api/auth/register", { email, password, name });
+      const token = response.data.token;
+      const user = decodeToken(token);
+      if (user && token) {
+        localStorage.setItem("token", token);
+        dispatch({ type: "LOGIN_SUCCESS", payload: { token } });
+      }
+    } catch (error) {
+      console.error("Signup failed:", error);
+      throw error;
+    }
+  };
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    dispatch({ type: "LOGOUT" });
+  };
+
+  // Initialize auth state on mount
   useEffect(() => {
-    const storedToken = localStorage.getItem('token');
-    const storedUser = storedToken ? decodeToken(storedToken) : null;
-
-    if (storedToken && !storedUser) {
-      localStorage.removeItem('token');
+    const token = localStorage.getItem("token");
+    if (token) {
+      const user = decodeToken(token);
+      if (user) {
+        dispatch({ type: "SET_USER", payload: { user } });
+        dispatch({ type: "SET_TOKEN", payload: { token } });
+      }
     }
-
-    setAuthToken(storedUser ? storedToken : null);
-
-    // Hydrating auth from localStorage must happen after mount to stay SSR-safe.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setAuthState({
-      user: storedUser,
-      token: storedUser ? storedToken : null,
-      initialized: true,
-    });
+    dispatch({ type: "SET_INITIALIZED" });
   }, []);
 
-  const persistSession = useCallback((nextToken: string) => {
-    const nextUser = decodeToken(nextToken);
-    if (!nextUser) {
-      throw new Error('Invalid token received from server');
-    }
-
-    localStorage.setItem('token', nextToken);
-    setAuthToken(nextToken);
-    setAuthState({ user: nextUser, token: nextToken, initialized: true });
-  }, []);
-
-  const login = useCallback(
-    async (email: string, password: string) => {
-      const { data } = await api.post<{ token: string }>('/auth/login', {
-        email,
-        password,
-      });
-      persistSession(data.token);
-    },
-    [persistSession]
+  return (
+    <AuthContext.Provider value={authState}>
+      {children}
+    </AuthContext.Provider>
   );
+};
 
-  const signup = useCallback(
-    async (email: string, password: string, name: string) => {
-      await api.post('/auth/signup', { email, password, name });
-      const { data } = await api.post<{ token: string }>('/auth/login', {
-        email,
-        password,
-      });
-      persistSession(data.token);
-    },
-    [persistSession]
-  );
-
-  const logout = useCallback(() => {
-    localStorage.removeItem('token');
-    setAuthToken(null);
-    setAuthState({ user: null, token: null, initialized: true });
-  }, []);
-
-  const value = useMemo<AuthContextType>(
-    () => ({
-      user: authState.user,
-      token: authState.token,
-      isLoading: !authState.initialized,
-      login,
-      signup,
-      logout,
-    }),
-    [authState, login, signup, logout]
-  );
-
-  if (!authState.initialized) {
-    return <div>Loading...</div>;
+export useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
   }
+  return context;
+};
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
+export const AuthContextProvider = AuthProvider;
 
 export default AuthContext;

@@ -6,6 +6,7 @@ import StickerCard from "./StickerCard";
 
 interface StickerGridProps {
   stickers: Sticker[];
+  albumId?: string;
   status?: "have" | "need" | "duplicate";
   onStatusChange?: (
     _stickerId: string,
